@@ -4,7 +4,7 @@ export const sources = {
  mortality:{name:'Ministério da Saúde · Mortalidade por Aids',url:'https://www.gov.br/saude/pt-br/assuntos/noticias/2025/dezembro/brasil-elimina-transmissao-vertical-do-hiv-da-mae-para-o-bebe-e-alcanca-menor-taxa-de-mortalidade-dos-ultimos-anos'},
  inca:{name:'INCA · Estimativa 2026–2028',url:'https://www.gov.br/inca/pt-br/assuntos/cancer/numeros/estimativa/estado-capital/brasil'},
  combined:{name:'Ministério da Saúde · Prevenção combinada',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada'},
- prep:{name:'Ministério da Saúde · PrEP',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/prep/prep'},
+ prep:{name:'Ministério da Saúde · PrEP',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/prep-profilaxia-pre-exposicao/prep-profilaxia-pre-exposicao'},
  pep:{name:'Ministério da Saúde · PEP',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/pep'},
  uu:{name:'Ministério da Saúde · Tratamento como prevenção',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/tratamento-como-prevencao'},
  hivinfo:{name:'Ministério da Saúde · HIV/Aids',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/aids-hiv'},
@@ -81,6 +81,6 @@ export const materials=[
 export const quickCare=[
  {theme:'red',title:'Preciso de PEP',description:'Possível exposição ao HIV? Procure atendimento agora, em até 72 horas.',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/painel-pep',icon:'clock'},
  {theme:'red',title:'Quero realizar um teste',description:'Testagem e orientação gratuitas pelo SUS.',url:sources.hivinfo.url,icon:'test-tube'},
- {theme:'red',title:'Quero conhecer a PrEP',description:'Consulte os serviços de prevenção do HIV.',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/prep-profilaxia-pre-exposicao/painel-prep',icon:'pill'},
+ {theme:'red',title:'Quero conhecer a PrEP',description:'Consulte os serviços de prevenção do HIV.',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/prep-profilaxia-pre-exposicao/onde-encontrar-a-prep',icon:'pill'},
  {theme:'orange',title:'Notei uma alteração na pele',description:'Procure uma UBS ou dermatologista para avaliação.',url:sources.melanoma.url,icon:'scan'}
 ];

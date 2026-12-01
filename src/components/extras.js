@@ -1,3 +1,4 @@
+import { site } from '../data/siteConfig.js';
 // Interações de conteúdo e acessibilidade, sem envio de dados pessoais.
 const $=id=>document.getElementById(id);
 const store=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
@@ -29,7 +30,7 @@ function filterFaq(){
  $('faq-empty').hidden=count!==0;
  $('faq-clear').disabled=!query;
 }
-const shareBase='https://patient-tan-wren-82.hostingersite.com/';
+const shareBase=site.primary;
 const shareTitles={both:'Dezembro em cuidado — prevenção e acolhimento',red:'Dezembro Vermelho — prevenção e acolhimento',orange:'Dezembro Laranja — proteção da pele'};
 const shareSlugs={both:'ambos',red:'vermelho',orange:'laranja'};
 let shareTheme='both';
