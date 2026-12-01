@@ -156,3 +156,7 @@ O banner padrão tem título, descrição e imagem no HTML inicial, com fetchpri
 ## V6.8 — Acessibilidade
 
 Atalho de acessibilidade no cabeçalho (visível ao receber foco em telas menores), foco explícito dos destinos internos e do conteúdo principal, retorno de foco da busca ao elemento de origem, informação textual de preferências e aprimoramento de contraste/foco em campos e modo escuro. Aviso de privacidade evita cobrir a navegação inferior no celular e retorna ao conteúdo após confirmação. Testes de teclado e axe da busca em modo escuro. Não constitui certificação de acessibilidade; ainda requer avaliação humana com leitores de tela, diferentes dispositivos e ampliação. V6.7 obteve 100 nas quatro categorias Lighthouse em uma execução de homologação, sem garantia de repetição ou produção.
+
+## V6.9 — Homologação geral
+
+Novo controle de liberação: valida relatório, versão e revisão, testes sem falhas/ignorados/instáveis, auditoria sem gravidade alta/crítica, medições Lighthouse e integridade de todo o pacote. Gera `homologacao.json` dentro do artefato de qualidade; falha bloqueia a sincronização. Lighthouse coleta três medições por página, com mediana das notas disponíveis sinalizada abaixo de 95 como alerta. A aprovação técnica não implica aceite humano ou publicação no domínio externo. Consulte HOMOLOGACAO.md para o checklist de lançamento da V7.0. V6.8: 38 testes aprovados, zero vulnerabilidades, desempenho 89 e demais categorias 100; medições podem variar.

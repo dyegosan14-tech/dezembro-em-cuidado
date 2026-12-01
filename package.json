@@ -1,6 +1,6 @@
 {
   "name": "portal-dezembro",
-  "version": "6.8.0",
+  "version": "6.9.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,7 +20,8 @@
     "prepare:hostinger": "node scripts/hostinger.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:hostinger": "node scripts/check-hostinger.mjs",
-    "report:quality": "node scripts/quality-report.mjs"
+    "report:quality": "node scripts/quality-report.mjs",
+    "check:release": "node scripts/release-gate.mjs"
   },
   "devDependencies": {
     "@lhci/cli": "0.16.1",

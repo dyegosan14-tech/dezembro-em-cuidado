@@ -70,6 +70,9 @@ jobs:
           QUALITY_PWA: ${{ steps.pwa.outcome }}
           QUALITY_LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
         run: node scripts/quality-report.mjs
+      - name: Homologar evidências e integridade do pacote
+        if: always()
+        run: node scripts/release-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
