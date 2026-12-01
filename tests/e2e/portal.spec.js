@@ -14,7 +14,7 @@ test('temas, quiz, FAQ, ABCDE, acessibilidade e mobile',async({page})=>{
 
 test('ondas contínuas, pausa e movimento reduzido',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
- const red=page.locator('.ribbon-red'),orange=page.locator('.ribbon-orange');
+ const red=page.locator('.ribbon-red'),orange=page.locator('.ribbon-orange');await page.locator('.campaign-ribbon').scrollIntoViewIfNeeded();
  await expect(red).toHaveCSS('animation-name','ribbon-flow-left');
  await expect(orange).toHaveCSS('animation-name','ribbon-flow-right');
  await expect(red).toHaveCSS('animation-iteration-count','infinite');
@@ -22,7 +22,7 @@ test('ondas contínuas, pausa e movimento reduzido',async({page})=>{
  await page.locator('#ribbon-toggle').click();
  await expect(red).toHaveCSS('animation-play-state','paused');
  await page.reload();await expect(red).toHaveCSS('animation-play-state','paused');
- await page.locator('#ribbon-toggle').click();await expect(red).toHaveCSS('animation-play-state','running');
+ await page.locator('#ribbon-toggle').click();await page.locator('.campaign-ribbon').scrollIntoViewIfNeeded();await expect(red).toHaveCSS('animation-play-state','running');
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(red).toHaveCSS('animation-name','none');
  await expect(page.locator('#ribbon-toggle')).toBeDisabled();
