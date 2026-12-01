@@ -132,3 +132,7 @@ A agenda ICS permite exportar todos os meses ou somente um mês, mantendo URLs e
 ## V6.2 — qualidade da publicação e agenda mobile
 
 Atalho para os três meses com portais próprios, controles responsivos e cabeçalho de impressão com ano/mês, incluindo os endereços externos no papel. Novos testes constroem um pacote temporário com o script de hospedagem, comparam hashes de todos os arquivos, verificam canonical, sitemap e robots, e executam a agenda em largura de 390px sob a política CSP extraída do .htaccess. A simulação HTTP local verifica apenas os arquivos permitidos e não comprova a configuração real do Apache/Hostinger. Os testes não acessam os portais externos; a auditoria semanal de links permanece responsável por sinalizar falhas de rede. Não foram adicionados rastreadores. Canal real de privacidade e verificação de produção pendentes.
+
+## V6.3 — Biblioteca Saúde 365
+
+Organiza os materiais, perguntas e referências já utilizadas pelo conteúdo, mais os portais Outubro Rosa e Novembro Azul, com filtros por categoria, instituição e busca sem acentos. Exporta referências distintas em TXT, sem incluir termos de busca; o arquivo pode revelar interesses pela seleção. Nenhum conteúdo médico novo foi introduzido. Filtros não persistem nem são enviados. Aviso de privacidade 0.5 registra a mudança. Testes unitários e de navegação adicionados. A identidade do controlador/canal continua pendente.
