@@ -62,3 +62,9 @@ O ambiente de criação não conseguiu acessar o registro npm; por isso, a insta
 A versão estática autônoma está em `docs/index.html`, com CSS, JavaScript e imagem incorporados. Para publicar, acesse Settings → Pages → Build and deployment, selecione Deploy from a branch, branch `main` e pasta `/docs`, e salve. Endereço previsto: https://dyegosan14-tech.github.io/dezembro-em-cuidado/
 
 O projeto Vite permanece na raiz. Ao editar o código-fonte, atualize também a versão estática em docs antes de publicar. A versão estática foi recuperada do HTML entregue no projeto; o build Vite ainda precisa ser validado com npm.
+
+## Versão 3.0
+
+Banners por tema (foto original e duas ilustrações SVG originais), controles manuais do carrossel, contadores, FAQ, biblioteca de materiais oficiais, atalhos de atendimento, compartilhamento, quiz com revisão, ABCDE expansível, modo escuro e preferências de leitura locais. Ícones SVG locais. Dados permanecem com os períodos originalmente documentados; revisão clínica continua recomendada.
+
+`npm test` executa testes de integridade; `npm run test:e2e` exige Playwright Chromium; `npm run audit` executa Lighthouse após o build. Metas de 95 são metas, não resultados medidos. `npm run sync:pages` copia a fonte para docs sem bundler e `npm run check:pages` confere a sincronização. O workflow quality verifica dados, build, E2E e Lighthouse em push/PR. Para deploy via Actions, altere Settings → Pages → Source para GitHub Actions e execute Publicar GitHub Pages. Se usa Deploy from a branch, mantenha main /docs; o HTML já está sincronizado neste commit. Não foi possível gerar package-lock.json localmente devido à indisponibilidade do npm; gere e versione após instalação, depois troque npm install por npm ci no CI.

@@ -39,3 +39,38 @@ html[data-theme=red] .ribbon-orange,html[data-theme=orange] .ribbon-red{opacity:
 .back-top{position:fixed;z-index:4;right:18px;bottom:18px;background:var(--accent);color:#fff;border:0;width:45px;height:45px;border-radius:50%;font-size:24px;display:grid;place-items:center;box-shadow:0 2px 8px #0002}.back-top[hidden]{display:none}.back-top:hover{background:#242424}
 @media(max-width:599px){.campaign-ribbon{height:30px}.photo-frame{aspect-ratio:1.38}.back-top{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none}.theme-enter,.reveal-in{opacity:1;transform:none}.photo-frame img{transform:none!important}.campaign-ribbon path{animation:none!important}.stat-card:hover,.primary:hover,.quiz-choices button:hover{transform:none!important}}
+
+/* V3 — editorial, sem sombras pesadas. */
+.hero-tools,.carousel-controls,.access-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.hero-tools button{border:0;background:none;cursor:pointer;color:var(--accent);padding:0}
+.hero-tools #share-status,.access-controls #access-status{font-size:.78rem;color:var(--muted)}
+.carousel-controls{justify-content:center;margin:.8rem 0 1.2rem}
+.carousel-controls button,.access-controls button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.45rem .7rem;border-radius:4px;min-height:44px;cursor:pointer}
+.carousel-controls .slide-dot{min-width:44px;display:grid;place-items:center;border:0;background:transparent;padding:0}
+.slide-dot:after{content:"";width:10px;height:10px;background:var(--line);border-radius:50%;border:1px solid var(--muted)}
+.slide-dot[aria-pressed=true]:after{background:var(--accent);border-color:var(--accent)}
+html[data-theme=red] .photo-frame img,html[data-theme=orange] .photo-frame img{transform:none;object-position:center}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line);padding:1rem 0}
+.faq-item summary,.quiz-result summary,.abcde-item summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.faq-item summary{padding:.5rem 0;min-height:44px}
+.faq-item p,.resource-card p,.quiz-result p{color:var(--muted);line-height:1.65}
+.faq-item a,.resource-card a,.quiz-result a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.materials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.resource-card,.quiz-result{border:1px solid var(--line);background:var(--surface);padding:1.35rem;border-radius:4px}
+.resource-card h3,.quiz-result h3{font:700 1.2rem var(--display);margin:.65rem 0}
+.resource-kicker{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.resource-icon{color:var(--accent)}.quiz-result{margin-top:1.25rem}.quiz-result details{padding:.75rem 0;border-top:1px solid var(--line)}
+.quiz-result[hidden]{display:none}.abcde-item summary{list-style-position:inside}.abcde-item summary svg{display:block;margin:auto}
+.access-controls{border-top:1px solid var(--line);padding:1rem 0}.access-controls button[aria-pressed=true]{background:var(--accent);color:#fff}.access-controls button:disabled{opacity:.45;cursor:default}
+html[data-dark=true]{color-scheme:dark;--bg:#171717;--surface:#242424;--ink:#fafafa;--muted:#d4d4d8;--line:#52525b;--accent:#fca5a5;--accent-soft:#422126}
+html[data-dark=true][data-theme=orange]{--accent:#fdba74;--accent-soft:#48271a}
+html[data-dark=true] :is(.header,.hero-art,.stat-card,.guide,.guide-item,.quiz-card,.footer,.prevention,.ticker,.theme-switch,.quiz-choices button){background:var(--surface);color:var(--ink)}
+html[data-dark=true] :is(.primary,.access-controls button[aria-pressed=true]){background:#9f2424;color:white}
+html[data-dark=true] .campaign-tag{color:var(--ink)}html[data-dark=true] .stat-card strong{color:var(--accent)}
+html[data-contrast=true]{--muted:var(--ink);--line:var(--ink)}
+html[data-contrast=true] :is(a,button,summary):focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+html[data-contrast=true] :is(.fine,.photo-credit,.resource-kicker){color:var(--ink)}
+html[data-dark=true] :is(.source-link,.text-link){color:var(--accent)}
+@media(max-width:960px){.hero-tools{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.carousel-controls button{transition:none}}

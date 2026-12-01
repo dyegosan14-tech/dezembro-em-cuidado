@@ -1,1 +1,24 @@
-{"name":"portal-dezembro","version":"1.1.0","private":true,"type":"module","engines":{"node":">=18"},"scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"devDependencies":{"vite":"^6.4.1"}}
+{
+  "name": "portal-dezembro",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "sync:pages": "node scripts/sync-pages.mjs",
+    "check:pages": "node scripts/sync-pages.mjs --check",
+    "test:e2e": "playwright test",
+    "audit": "lhci autorun"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "@playwright/test": "1.56.1",
+    "@lhci/cli": "0.15.1"
+  }
+}

@@ -1,0 +1,40 @@
+// Interações de conteúdo e acessibilidade, sem envio de dados pessoais.
+const $=id=>document.getElementById(id);
+const store=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
+const read=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}};
+const ext=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
+export function renderExtras({faq,materials,quickCare,sources,icon,visible}){
+ $('faq-list').innerHTML=faq.filter(visible).map(q=>'<details class="faq-item"><summary>'+q.question+'</summary><p>'+q.answer+'</p>'+ext(sources[q.source].url,'Consultar fonte')+'</details>').join('');
+ $('materials-list').innerHTML=materials.filter(visible).map(m=>'<article class="resource-card '+m.theme+'"><span class="resource-kicker">Material educativo</span><h3>'+m.title+'</h3><p>'+m.description+'</p>'+ext(m.url,'Acessar material oficial')+'</article>').join('');
+ // Urgent PEP is always reachable, even if orange is selected.
+ $('quick-care').innerHTML=quickCare.filter(q=>visible(q)||q.title==='Preciso de PEP').map(q=>'<article class="resource-card '+q.theme+'"><span class="resource-icon">'+icon(q.icon)+'</span><h3>'+q.title+'</h3><p>'+q.description+'</p>'+ext(q.url,'Consultar atendimento e orientação')+'</article>').join('');
+}
+export function renderCarousel(theme,modes){
+ const keys=Object.keys(modes),index=keys.indexOf(theme),prev=keys[(index+keys.length-1)%keys.length],next=keys[(index+1)%keys.length];
+ $('carousel-controls').innerHTML='<button type="button" data-theme-choice="'+prev+'" aria-label="Campanha anterior: '+modes[prev].label+'">←</button>'+keys.map(k=>'<button class="slide-dot" type="button" data-theme-choice="'+k+'" aria-label="'+modes[k].label+'" aria-pressed="'+(theme===k)+'"></button>').join('')+'<button type="button" data-theme-choice="'+next+'" aria-label="Próxima campanha: '+modes[next].label+'">→</button>';
+}
+export function renderQuizResult(list,answers,sources){
+ const el=$('quiz-result');const complete=list.every(q=>answers.has(q.id));el.hidden=!complete;if(!complete){el.innerHTML='';return}
+ const wrong=list.filter(q=>answers.get(q.id)!==q.answer);
+ el.innerHTML='<h3>Quiz concluído: '+(list.length-wrong.length)+' de '+list.length+' acertos.</h3><p>'+(wrong.length?'Revise os temas abaixo e continue aprendendo.':'Você acertou todas as questões! Compartilhe o que aprendeu.')+'</p>'+wrong.map(q=>'<details><summary>'+q.claim+'</summary><p>'+q.explanation+'</p>'+ext(sources[q.source].url,'Rever referência')+'</details>').join('');
+}
+export function setupExtras(){
+ const url='https://dyegosan14-tech.github.io/dezembro-em-cuidado/';
+ const title='Dezembro em cuidado — prevenção e acolhimento';
+ $('share-whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+' '+url);
+ $('share-link').addEventListener('click',async()=>{
+  if(navigator.share){try{await navigator.share({title,text:'Duas campanhas. Um propósito.',url});$('share-status').textContent='Compartilhamento concluído.';return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);$('share-status').textContent='Link copiado.'}catch{$('share-status').textContent='Copie o endereço: '+url}
+ });
+ let size=Number(read('dec-font',100));if(![100,110,120,130].includes(size))size=100;
+ let contrast=read('dec-contrast','false')==='true',dark=read('dec-dark','false')==='true';
+ function apply(){
+  document.documentElement.style.fontSize=size+'%';document.documentElement.dataset.contrast=String(contrast);document.documentElement.dataset.dark=String(dark);
+  $('contrast-toggle').setAttribute('aria-pressed',String(contrast));$('dark-toggle').setAttribute('aria-pressed',String(dark));
+  $('font-down').disabled=size===100;$('font-up').disabled=size===130;
+  $('access-status').textContent='Fonte '+size+'%';store('dec-font',size);store('dec-contrast',contrast);store('dec-dark',dark)
+ }
+ $('font-down').onclick=()=>{size=Math.max(100,size-10);apply()};$('font-up').onclick=()=>{size=Math.min(130,size+10);apply()};
+ $('contrast-toggle').onclick=()=>{contrast=!contrast;apply()};$('dark-toggle').onclick=()=>{dark=!dark;apply()};
+ $('access-reset').onclick=()=>{size=100;contrast=false;dark=false;apply()};apply();
+}

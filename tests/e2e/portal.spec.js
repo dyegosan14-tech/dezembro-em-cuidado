@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+test('temas, quiz, FAQ, ABCDE, acessibilidade e mobile',async({page})=>{
+ await page.goto('/');await expect(page.locator('h1')).toContainText('Cuidar da vida');
+ await page.locator('.hero-switch [data-theme-choice=orange]').click();await expect(page.locator('h1')).toContainText('Sua pele');
+ await expect(page.locator('#quiz .quiz-card')).toHaveCount(4);await page.locator('#quiz [data-answer=true]').first().click();await expect(page.locator('#quiz-score')).toContainText('1 de 4');
+ await page.locator('#reset-quiz').click();await expect(page.locator('#quiz-score')).toContainText('0 de 4');
+ await page.locator('.abcde-item summary').first().click();await expect(page.locator('.abcde-item').first()).toHaveAttribute('open','');
+ await page.locator('#faq-list summary').first().click();await expect(page.locator('#faq-list details').first()).toHaveAttribute('open','');
+ await page.locator('#dark-toggle').click();await expect(page.locator('html')).toHaveAttribute('data-dark','true');await page.locator('#access-reset').click();
+ await page.setViewportSize({width:375,height:812});await page.locator('#menu-toggle').click();await expect(page.locator('#menu-toggle')).toHaveAttribute('aria-expanded','true');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
