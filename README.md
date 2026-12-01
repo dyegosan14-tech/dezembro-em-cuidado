@@ -72,3 +72,7 @@ Banners por tema (foto original e duas ilustrações SVG originais), controles m
 ## Animação das faixas
 
 As ondas vermelha e laranja têm movimento contínuo e periódico, com durações de 18 e 24 segundos e sentidos opostos. O controle Pausar ondas nas preferências de leitura permite interromper a animação e preserva a escolha localmente. A preferência de movimento reduzido do sistema desativa a animação automaticamente. Testes E2E cobrem movimento, pausa, persistência e acessibilidade.
+
+## Versão 3.1 — navegação e qualidade
+
+Atalhos editoriais para guias, quiz, materiais e atendimento; progresso de leitura e destaque da seção atual; busca local de dúvidas com filtro por campanha; compartilhamento específico via parâmetro `?campanha=ambos|vermelho|laranja` (sem coleta de dados). Ajustes de contraste e header em telas intermediárias. O GitHub Actions passa a utilizar Ubuntu 24.04 no job de qualidade: a execução 46636938151 compilou o Vite e passou nos três testes unitários, mas falhou ao instalar Chromium com Playwright 1.56.1 no Ubuntu 26.04. Os novos testes e a auditoria ainda dependem de nova execução. O workflow de deploy permanece manual.

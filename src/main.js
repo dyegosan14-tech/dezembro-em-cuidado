@@ -2,16 +2,20 @@ import { sources, modes, stats, guides, abcde, questions, help, faq, materials, 
 import { icon } from './utils/icons.js';
 import { renderExtras, renderCarousel, renderQuizResult, setupExtras } from './components/extras.js';
 import { animateNumbers } from './utils/animations.js';
+import { setupNavigation } from './utils/navigation.js';
 
 // Ícones lineares locais, sem dependências de rede para a interface.
 const $=id=>document.getElementById(id);
 const link=(id,label='Fonte')=>`<a class="source-link" href="${sources[id].url}" target="_blank" rel="noopener noreferrer">${label} ${icon('arrow-up-right')}</a>`;
 let theme='both'; try{const saved=localStorage.getItem('dec-theme');if(Object.hasOwn(modes,saved))theme=saved;}catch{}
+const requestedTheme=new URLSearchParams(location.search).get('campanha');
+const themeFromLink={ambos:'both',vermelho:'red',laranja:'orange'};
+if(Object.hasOwn(themeFromLink,requestedTheme))theme=themeFromLink[requestedTheme];
 const answers=new Map();
 const visible=item=>theme==='both'||item.theme===theme||item.theme==='both';
 const colors={red:'Vermelho',orange:'Laranja'};
 const tag=t=>`<span class="campaign-tag ${t}"><i class="dot ${t}"></i>${colors[t]}</span>`;
-const assetBase=import.meta.env ? import.meta.env.BASE_URL : new URL('../',import.meta.url).href;
+const assetBase=import.meta.env ? import.meta.env.BASE_URL : new URL(/* @vite-ignore */ '../',import.meta.url).href;
 const campaignImages={both:'campanha.webp',red:'dezembro-vermelho.svg',orange:'dezembro-laranja.svg'};
 const photoAlts={both:'Duas pessoas sorrindo, uma com roupa vermelha e outra com chapéu e roupa laranja.',red:'Ilustração editorial de um laço vermelho, símbolo de solidariedade e prevenção do HIV.',orange:'Ilustração editorial de um chapéu, protetor solar e sol, símbolos da proteção da pele.'};
 const photoLabels={both:'Duas campanhas. Um só cuidado.',red:'Prevenção, respeito e acolhimento.',orange:'Proteja sua pele todos os dias.'};
@@ -57,6 +61,7 @@ function updateBackTop(){backTop.hidden=window.scrollY<500;}
 window.addEventListener('scroll',updateBackTop,{passive:true});updateBackTop();
 backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});document.querySelector('.header .brand').focus({preventScroll:true});});
 setupExtras();
+setupNavigation();
 $('sources').innerHTML=Object.values(sources).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ${icon('arrow-up-right')}</a>`).join('');document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));render();
 
 

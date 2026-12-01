@@ -26,3 +26,13 @@ test('ondas contínuas, pausa e movimento reduzido',async({page})=>{
  await expect(red).toHaveCSS('animation-name','none');
  await expect(page.locator('#ribbon-toggle')).toBeDisabled();
 });
+
+test('atalhos, busca de dúvidas e compartilhamento por campanha',async({page})=>{
+ await page.goto('/?campanha=laranja');await expect(page.locator('h1')).toContainText('Sua pele');
+ await expect(page.locator('#share-whatsapp')).toHaveAttribute('href',/campanha%3Dlaranja/);
+ await page.locator('.section-shortcuts a[href="#prevencao"]').click();await expect(page).toHaveURL(/#prevencao$/);
+ await page.locator('#faq-search').fill('nublados');await expect(page.locator('#faq-list details:visible')).toHaveCount(1);
+ await page.locator('#faq-search').fill('xyzsemresultado');await expect(page.locator('#faq-empty')).toBeVisible();
+ await page.locator('#faq-clear').click();await expect(page.locator('#faq-list details:visible')).toHaveCount(4);
+ await page.locator('.hero-switch [data-theme-choice=red]').click();await expect(page.locator('#share-whatsapp')).toHaveAttribute('href',/campanha%3Dvermelho/);
+});
