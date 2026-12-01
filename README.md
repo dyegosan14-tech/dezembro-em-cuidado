@@ -172,3 +172,7 @@ Substitui apenas o ícone de coração do cabeçalho pelo logo da Narciso Enxova
 ## V7.0.2 — Identificação institucional e logo animado
 
 Identificação no início da campanha: CAMPANHA DE CONSCIENTIZAÇÃO/ NARCISO ENXOVAIS 2026. Logo original com flutuação vertical discreta de 3px a cada 4 segundos, sem brilho ou pulsação. Controle de pausa existente abrange ondas e logo; movimento reduzido do sistema desativa a animação. Nenhuma nova chave de armazenamento. Cache e testes atualizados.
+
+## V7.0.3 — PNG e marca-d'água
+
+Logo da Narciso convertido do arquivo original fornecido para PNG transparente otimizado, usado no cabeçalho sem fundo branco no modo claro e como marca-d'água fixa central com opacidade de 5%. No modo escuro, preserva-se fundo claro no logo pequeno para legibilidade; alto contraste e impressão ocultam a marca-d'água. Flutuação anterior preservada, sem alterações nas posições sticky/fixas. Cache atualizado e teste de transparência visual e controles acrescentado.

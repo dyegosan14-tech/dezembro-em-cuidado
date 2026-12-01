@@ -190,3 +190,11 @@ html[data-dark=true] .hero-stat strong{color:var(--accent)}
 @keyframes narciso-logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:no-preference){.header .brand-company-logo{animation:narciso-logo-float 4s ease-in-out infinite}html[data-ribbon-paused=true] .header .brand-company-logo{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.header .brand-company-logo{animation:none;transform:none}}
+
+/* V7.0.3 — PNG transparente e marca-d'água institucional fixa, sem interferir no cabeçalho sticky. */
+body{isolation:isolate}
+body::before{content:"";position:fixed;inset:0;background:var(--narciso-watermark) center center / min(340px,65vw) auto no-repeat;opacity:.05;pointer-events:none;z-index:-1}
+.header .brand-company-logo{background:transparent;border-radius:0}
+html[data-dark=true] .header .brand-company-logo{background:#fff;border-radius:4px}
+html[data-contrast=true] body::before{display:none}
+@media print{body::before{display:none!important}}
