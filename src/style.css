@@ -20,13 +20,17 @@ html[data-theme=red] .photo-frame:after{background:#dc2626}html[data-theme=orang
 .hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;flex-wrap:wrap}
 .photo-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--accent)}
 .photo-credit{font-size:10px;color:var(--muted)}
-.campaign-ribbon{height:42px;overflow:hidden;position:relative;margin-top:-8px;pointer-events:none}
+.campaign-ribbon{height:56px;overflow:hidden;position:relative;margin-top:-8px;pointer-events:none}
 .campaign-ribbon svg{width:100%;height:100%;overflow:visible;display:block}
 .campaign-ribbon path{fill:none;stroke-width:12;stroke-linecap:round;transition:opacity .25s ease}
-.ribbon-red{stroke:#dc2626;animation:ribbon-in 1.25s ease-out both}
-.ribbon-orange{stroke:#ea580c;animation:ribbon-in 1.55s .15s ease-out both}
-html[data-theme=red] .ribbon-orange,html[data-theme=orange] .ribbon-red{opacity:.19}
-@keyframes ribbon-in{from{transform:translateX(-45px) scaleY(.35);stroke-dasharray:0 2000}to{transform:translateX(0) scaleY(1);stroke-dasharray:2000 0}}
+.ribbon-red{stroke:#dc2626;animation:ribbon-flow-left 18s linear infinite;will-change:transform}
+.ribbon-orange{stroke:#ea580c;animation:ribbon-flow-right 24s linear -7s infinite;will-change:transform}
+html[data-theme=red] .ribbon-orange,html[data-theme=orange] .ribbon-red{opacity:.45}
+@keyframes ribbon-flow-left{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+@keyframes ribbon-flow-right{from{transform:translateX(-1440px)}to{transform:translateX(0)}}
+html[data-ribbon-paused=true] .campaign-ribbon path{animation-play-state:paused}
+html[data-contrast=true] .campaign-ribbon path{opacity:1}
+
 @keyframes content-enter{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes reveal-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes photo-enter{from{opacity:.3;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
@@ -37,7 +41,7 @@ html[data-theme=red] .ribbon-orange,html[data-theme=orange] .ribbon-red{opacity:
 @media(hover:hover){.stat-card:hover{border-color:var(--local);transform:translateY(-3px)}.guide-item:hover{background:var(--soft)}.primary:hover{transform:translateY(-2px)}.quiz-choices button:not([aria-disabled=true]):hover{transform:translateY(-2px)}}
 .feedback:not([hidden]){animation:content-enter .3s ease-out both}
 .back-top{position:fixed;z-index:4;right:18px;bottom:18px;background:var(--accent);color:#fff;border:0;width:45px;height:45px;border-radius:50%;font-size:24px;display:grid;place-items:center;box-shadow:0 2px 8px #0002}.back-top[hidden]{display:none}.back-top:hover{background:#242424}
-@media(max-width:599px){.campaign-ribbon{height:30px}.photo-frame{aspect-ratio:1.38}.back-top{right:12px;bottom:12px}}
+@media(max-width:599px){.campaign-ribbon{height:36px}.photo-frame{aspect-ratio:1.38}.back-top{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none}.theme-enter,.reveal-in{opacity:1;transform:none}.photo-frame img{transform:none!important}.campaign-ribbon path{animation:none!important}.stat-card:hover,.primary:hover,.quiz-choices button:hover{transform:none!important}}
 
 /* V3 — editorial, sem sombras pesadas. */
