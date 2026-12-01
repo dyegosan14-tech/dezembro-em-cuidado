@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {site} from '../src/data/siteConfig.js';
 const target=process.argv[2]||'.hostinger-stage';
 if(path.resolve(target)===process.cwd()||path.resolve(target)===path.resolve('docs'))throw Error('Use diretório de saída separado');
@@ -11,5 +12,6 @@ const cache=path.join(target,'sw-assets.js');
 await fs.writeFile(cache,(await fs.readFile(cache,'utf8')).replace(/self\.PWA_VERSION="([^"]+)";/,'self.PWA_VERSION="$1-hostinger.1";'));
 await fs.copyFile('scripts/hostinger.htaccess',path.join(target,'.htaccess'));
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-await fs.writeFile(path.join(target,'release.json'),JSON.stringify({version:site.version,sourceCommit:sha},null,2)+'\n');
+const manifest={};async function walk(dir,prefix=''){for(const e of await fs.readdir(dir,{withFileTypes:true})){const rel=prefix+e.name;if(e.isSymbolicLink())throw Error('Link simbólico não permitido: '+rel);if(e.isDirectory()){if(!['src','images','privacy','src/components','src/data','src/utils'].includes(rel))throw Error('Pasta pública inesperada: '+rel);await walk(path.join(dir,e.name),rel+'/')}else{if(!/^(?:index\.html|marca\.svg|manifest\.webmanifest|sw(?:-assets)?\.js|\.htaccess|\.nojekyll|images\/[\w.-]+\.(?:svg|png|webp)|privacy\/[\w.-]+\.(?:html|js|css)|src\/[\w./-]+\.(?:js|css))$/.test(rel))throw Error('Arquivo público inesperado: '+rel);manifest[rel]=createHash('sha256').update(await fs.readFile(path.join(dir,e.name))).digest('hex')}}}await walk(target);
+await fs.writeFile(path.join(target,'release.json'),JSON.stringify({version:site.version,sourceCommit:sha,files:Object.fromEntries(Object.entries(manifest).sort(([a],[b])=>a.localeCompare(b)))},null,2)+'\n');
 console.log('Pacote Hostinger preparado em '+target);

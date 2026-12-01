@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
  if(req.mode==='navigate'){
   const relative=url.pathname.slice(scope.pathname.length);const target=relative===''||relative==='index.html'?'index.html':relative==='privacy/'||relative==='privacy/index.html'?'privacy/index.html':null;
   if(!target)return;
-  event.respondWith(fetch(req).catch(()=>caches.open(key).then(c=>c.match(new URL(target,scope).href)).then(r=>r||Response.error())));
+  event.respondWith(fetch(req,{cache:'no-cache'}).then(response=>{if(response.status>=500)throw Error('Servidor temporariamente indisponível');return response}).catch(()=>caches.open(key).then(c=>c.match(new URL(target,scope).href)).then(r=>r||Response.error())));
   return;
  }
  if(!self.PWA_ASSETS.some(p=>new URL(p,scope).href===url.href))return;

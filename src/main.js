@@ -3,6 +3,7 @@ import { icon } from './utils/icons.js';
 import { renderExtras, renderCarousel, renderQuizResult, setupExtras } from './components/extras.js';
 import { animateNumbers } from './utils/animations.js';
 import { setupNavigation } from './utils/navigation.js';
+import { setupSearch } from './components/search.js';
 import { setupKnowledge, renderKnowledge, setupGallery } from './components/knowledge.js';
 import { renderInfographic, renderMedia, setupApp, setupBanner } from './components/experience.js';
 
@@ -65,6 +66,7 @@ backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduceMoti
 setupExtras();
 setupNavigation();
 setupKnowledge();setupGallery();
+setupSearch({guides,faq,materials,sources});
 setupBanner();
 setupApp(assetBase,Boolean(import.meta.env?.DEV));
 $('sources').innerHTML=Object.values(sources).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ${icon('arrow-up-right')}</a>`).join('');document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));render();
