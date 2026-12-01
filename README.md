@@ -1,0 +1,64 @@
+# Dezembro em cuidado
+
+Portal institucional independente de conscientização sobre HIV/Aids e outras ISTs e prevenção ao câncer de pele. Edição 2026. Front-end sem backend, sem cadastro e sem coleta de dados pessoais. Preferência de campanha armazenada apenas no navegador (`localStorage`).
+
+## Como executar (Visual Studio Code)
+
+Pré-requisito: Node.js 20 ou 22 LTS e npm. No terminal, dentro desta pasta:
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço mostrado pelo Vite (normalmente http://localhost:5173). Para compilar e visualizar a versão de produção:
+
+```bash
+npm run build
+npm run preview
+```
+
+Publique a pasta `dist/` em um servidor estático. Para publicação em subpasta, configure `base` no Vite (e revise o caminho do favicon). A versão HTML avulsa entregue separadamente permite abrir o portal sem instalar npm.
+
+## Estrutura
+
+```text
+portal-dezembro/
+├── index.html                 # HTML semântico, metadados e seções
+├── package.json               # Scripts Vite
+├── public/
+│   └── marca.svg              # Identidade visual original
+├── src/
+│   ├── main.js                # Filtros, quiz, renderização e navegação
+│   ├── style.css              # Tokens, responsividade e estados visuais
+│   └── data/
+│       └── campaignData.js    # Dados, fontes, guias, perguntas e CTA
+└── README.md
+```
+
+## Manutenção
+
+- `modes`: conteúdo e indicadores dos três temas. O seletor filtra panorama, guias, quiz e links de ajuda.
+- `stats`: números com ano-base, fonte e natureza do dado. HIV/Aids: boletim nacional de 2025, referência 2024; câncer: INCA, estimativa anual 2026–2028. Não confundir registros com projeções; nenhum número é consultado ao vivo.
+- `guides`, `abcde`, `questions`, `help`, `sources`: conteúdo centralizado. Após editar, revisar as fontes e submeter o conteúdo a aprovação clínica antes de publicar institucionalmente. Não há taxa de cura numérica sem fonte/contexto clínico específico.
+- Quiz: 8 perguntas no modo Ambos; 4 em cada modo individual. Feedback, fonte, pontuação e reinício das perguntas visíveis. Alternar o foco preserva respostas enquanto a página estiver aberta.
+- CSS: cores de texto/CTA ligeiramente mais escuras que as cores de destaque, para contraste. Navegação por teclado, foco visível, atributos ARIA e preferência de movimento reduzido. Recomenda-se auditoria WCAG formal antes de produção.
+- Google Fonts e Lucide oficial (CDN fixada em 0.468.0) são recursos opcionais externos; fontes de sistema e SVG locais mantêm o funcionamento sem rede. Links oficiais exigem internet.
+- Identidade neutra “Dezembro em cuidado”; substitua por marca institucional autorizada quando necessário. Portal sem afiliação oficial com os órgãos citados.
+
+## Validação
+
+O ambiente de criação não conseguiu acessar o registro npm; por isso, a instalação e o build Vite não foram executados aqui. O código JavaScript foi validado sintaticamente. Em Chromium, com o HTML estático carregado diretamente no DOM e recursos externos bloqueados, foram testados os três temas, quiz, reinício, guia ABCDE, menu mobile e ausência de rolagem horizontal em 375 px. Não foram realizados auditoria WCAG formal nem testes com todos os navegadores. Para distribuição, execute `npm install` e `npm run build` em ambiente com acesso ao registro npm.
+
+
+## Atualização visual 1.1
+- Fotografia ilustrativa gerada por IA, armazenada localmente em `public/images/campanha.webp` (sem dependência de serviço externo).
+- Faixa vetorial animada, transições de tema, animações de entrada na rolagem e feedback do quiz.
+- Botão de voltar ao topo, navegação por teclado e suporte a `prefers-reduced-motion`.
+- As animações são curtas e não exigem bibliotecas extras. O conteúdo e os dados clínicos da versão anterior foram preservados.
+
+## Publicação no GitHub Pages
+
+A versão estática autônoma está em `docs/index.html`, com CSS, JavaScript e imagem incorporados. Para publicar, acesse Settings → Pages → Build and deployment, selecione Deploy from a branch, branch `main` e pasta `/docs`, e salve. Endereço previsto: https://dyegosan14-tech.github.io/dezembro-em-cuidado/
+
+O projeto Vite permanece na raiz. Ao editar o código-fonte, atualize também a versão estática em docs antes de publicar. A versão estática foi recuperada do HTML entregue no projeto; o build Vite ainda precisa ser validado com npm.
