@@ -1,6 +1,6 @@
 {
-  "version": "6.3.0",
-  "sourceCommit": "946f33524e9a983a31dfc6ef4224647790133ff6",
+  "version": "6.5.0",
+  "sourceCommit": "24a071acdc1edd5783a14b879cb4cb4fdaa6064f",
   "files": {
     ".htaccess": "fe5679b857cfbb6203bd7ca29c5fdc351b3487076bb32829ee3fe49996f01998",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13,7 +13,7 @@
     "images/icon-192.png": "6e0962f818aff95d8611b8b2d607af5b1a5923aa3b6720fd50cd61b74950998e",
     "images/icon-512.png": "4c41f5b679aff6c3c3a82222985b574bea24fe137b42d865b62741da861d8c7a",
     "images/qr-portal.svg": "87fa00804d36cdda44db3542c760927b65d7c8318bf0fc05ef0076550b97ee84",
-    "index.html": "856ea748153c3c229d5e775eece98b76633ca9633466457909fc69c38cee3895",
+    "index.html": "a154cc95e059f8355cea2e09ca2f4d32ae8946dbad92ab2f041556dce55d487b",
     "manifest.webmanifest": "1ff438bb768610781630253aba354db137387383fad59bb512aa0cd6057d8191",
     "marca.svg": "0f81f08853dfef573da6d99de5539c03d4d3cfda4cbcc751e20ed4052b2e64cb",
     "privacy/index.html": "88c8debca677f9a168d8e44c4eb636968bc283b2f58b69c851e27e34f696c417",
@@ -27,7 +27,7 @@
     "src/components/knowledge.js": "944a7c752dac28c525739e285f49863f37084ef7cf2e5816d6203cf26a6bb555",
     "src/components/search.js": "6d250a872ace2cc3e7d73249b07ca950f59977728c3b3dfd2f8ac51b04ab1c1b",
     "src/data/campaignData.js": "3c8c08e9ed9c48785e518d1a5d26bd6f9497d233332bb369478b39b669048690",
-    "src/data/siteConfig.js": "6f9cf80f9a03a0bb0df424c1a660b0076ace72e0a6b1f182a4b71305dcc9bf4d",
+    "src/data/siteConfig.js": "8f9bb7f6de6819adae45eabd06cc0f29141b850631dd189d160fa5fda7633c42",
     "src/main.js": "f288ee3a9ac66985358f82c7cfc00be94abc36304867bbaaa8666a523d3a745a",
     "src/style.css": "ed9cabb24e1dea1571105ce38be7911a6979ceca8cb14640148397a6b47c564b",
     "src/utils/agenda.js": "65e9e5cb40fd1833b95d2ce9471d6c5f9bb8dde0cfaf12ecd4a1516ff89252de",
@@ -35,7 +35,7 @@
     "src/utils/icons.js": "c4f294d4a814c1cff7e6cfbba671d8c02d80a134c1be0c6e720fc41a311a56f3",
     "src/utils/library.js": "2da596f12e10a7cca81c395fa3eea1ca1b89ad22e33808f7525efae092d4268c",
     "src/utils/navigation.js": "f2116daad17b0edac4238d4134692aee84afdc37577d06fc3219f97870c25f90",
-    "sw-assets.js": "689b2e6564366d4238ace1901ec91b13a40ee7afe06b3572428f7c08173c3da4",
+    "sw-assets.js": "1ec691a870bcd1387b197a7c8079c3f50a002c4d585a162ec0f03c0213e856d2",
     "sw.js": "6e18a21b9d1bf64b8dc63fb9e38ef8f1f2853e60f44801ba685a29fa22df0e32"
   }
 }
