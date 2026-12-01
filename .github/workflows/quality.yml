@@ -84,6 +84,13 @@ jobs:
           path: .lighthouseci
           include-hidden-files: true
           if-no-files-found: ignore
+      - name: Bloquear publicação se a auditoria falhar
+        if: always()
+        env:
+          AUDIT_OUTCOME: ${{ steps.security.outcome }}
+        run: |
+          test "$AUDIT_OUTCOME" = success
+          node -e "const v=require('./.quality-report/npm-audit.json').metadata?.vulnerabilities; if(!v || v.high!==0 || v.critical!==0)process.exit(1); console.log('Auditoria válida; sem vulnerabilidades altas/críticas.')"
 
   commit-lockfile:
     needs: quality

@@ -9,9 +9,9 @@ import {checklist,types,validate} from './schema.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.LGPD_PORT||4182),origin='http://127.0.0.1:'+port;
 if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Porta inválida');
-const password=process.env.LGPD_ADMIN_PASSWORD||'';
+let password=process.env.LGPD_ADMIN_PASSWORD||'';
 if(password.length<16||password.length>1024)throw Error('Configure LGPD_ADMIN_PASSWORD com 16 a 1024 caracteres; nenhuma senha padrão.');
-const salt=randomBytes(32),hash=scryptSync(password,salt,64);delete process.env.LGPD_ADMIN_PASSWORD;
+const salt=randomBytes(32),hash=scryptSync(password,salt,64);delete process.env.LGPD_ADMIN_PASSWORD;password='';
 const directory=process.env.LGPD_DATA_DIR||path.join(homedir(),'.dezembro-lgpd');fs.mkdirSync(directory,{recursive:true,mode:0o700});
 const filename=path.join(directory,'governance.sqlite');const db=new DatabaseSync(filename);if(process.platform!=='win32')fs.chmodSync(filename,0o600);
 db.exec('PRAGMA journal_mode=DELETE; PRAGMA secure_delete=ON; PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,type TEXT NOT NULL,payload TEXT NOT NULL,updated TEXT NOT NULL); CREATE TABLE IF NOT EXISTS checklist(id TEXT PRIMARY KEY,done INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT NOT NULL,action TEXT NOT NULL,record_id TEXT);');
@@ -31,25 +31,26 @@ const server=http.createServer(async(req,res)=>{try{
  const route=new URL(req.url,origin).pathname,method=req.method;
  if(method==='GET'&&Object.hasOwn(assets,route)){const [file,mime]=assets[route];res.writeHead(200,{...headers,'Content-Type':mime});return res.end(fs.readFileSync(path.join(root,'ui',file)))}
  if(!route.startsWith('/api/'))return json(res,404,{error:'Não encontrado'});
+ if(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'&&req.headers['sec-fetch-site']!=='none')return json(res,403,{error:'Contexto de navegação inválido'});
  if(method!=='GET'&&req.headers.origin!==origin)return json(res,403,{error:'Origem inválida'});
  if(method==='POST'&&route==='/api/login'){
   const now=Date.now();attempts=attempts.filter(x=>now-x<15*60*1000);if(attempts.length>=5)return json(res,429,{error:'Limite de tentativas; tente novamente em 15 minutos.'});attempts.push(now);
   const b=await body(req);if(typeof b?.password!=='string'||b.password.length>1024||!timingSafeEqual(scryptSync(b.password,salt,64),hash))return json(res,401,{error:'Credenciais inválidas'});
-  attempts=[];const old=token(req);if(old)sessions.delete(old);const t=randomBytes(32).toString('hex');const csrf=randomBytes(32).toString('hex');
-  for(const [k,v] of sessions)if(v.exp<=now)sessions.delete(k);sessions.set(t,{csrf,exp:now+lifetime});audit('login');
+  attempts=[];sessions.clear();const t=randomBytes(32).toString('hex');const csrf=randomBytes(32).toString('hex');
+  sessions.set(t,{csrf,exp:now+lifetime});audit('login');
   return json(res,200,{csrf},{'Set-Cookie':'lgpd_session='+t+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=1800'});
  }
  const session=getSession(req);if(!session)return json(res,401,{error:'Sessão necessária ou expirada'});
  if(method!=='GET'&&req.headers['x-csrf-token']!==session.csrf)return json(res,403,{error:'Token de segurança inválido'});
- if(method==='GET'&&route==='/api/state')return json(res,200,{...snapshot(),csrf:session.csrf});
+ if(method==='GET'&&route==='/api/state')return json(res,200,{...snapshot(),csrf:session.csrf,sessionExpiresAt:session.exp});
  if(method==='POST'&&route==='/api/logout'){sessions.delete(token(req));audit('logout');return json(res,200,{ok:true},{'Set-Cookie':'lgpd_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})}
- if(method==='POST'&&route==='/api/checklist'){const b=await body(req);if(!checklist.some(c=>c[0]===b?.id)||typeof b.done!=='boolean')return json(res,400,{error:'Item inválido'});
+ if(method==='POST'&&route==='/api/checklist'){const b=await body(req);if(getSession(req)!==session)return json(res,401,{error:'Sessão expirada ou substituída'});if(!checklist.some(c=>c[0]===b?.id)||typeof b.done!=='boolean')return json(res,400,{error:'Item inválido'});
   transaction(()=>{db.prepare('INSERT INTO checklist VALUES(?,?) ON CONFLICT(id) DO UPDATE SET done=excluded.done').run(b.id,Number(b.done));audit('checklist',b.id)});return json(res,200,{ok:true})}
- if(method==='POST'&&route==='/api/records'){const b=await body(req),type=b?.type;let payload;try{payload=validate(type,b.fields)}catch(e){return json(res,400,{error:e.message})}
+ if(method==='POST'&&route==='/api/records'){const b=await body(req),type=b?.type;if(getSession(req)!==session)return json(res,401,{error:'Sessão expirada ou substituída'});let payload;try{payload=validate(type,b.fields)}catch(e){return json(res,400,{error:e.message})}
   if(b.id!==null&&b.id!==undefined&&!validId(b.id))return json(res,400,{error:'Identificador inválido'});
   const id=b.id||randomUUID(),existing=db.prepare('SELECT type FROM records WHERE id=?').get(id);if(b.id&&(!existing||existing.type!==type))return json(res,404,{error:'Registro não encontrado'});
   transaction(()=>{db.prepare('INSERT INTO records VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').run(id,type,JSON.stringify(payload),new Date().toISOString());audit(existing?'editar':'criar',id)});return json(res,200,{id})}
- if(method==='POST'&&route==='/api/delete'){const b=await body(req);if(!validId(b?.id))return json(res,400,{error:'Identificador inválido'});const removed=transaction(()=>{const r=db.prepare('DELETE FROM records WHERE id=?').run(b.id);if(r.changes)audit('excluir',b.id);return r.changes});if(!removed)return json(res,404,{error:'Registro não encontrado'});return json(res,200,{ok:true})}
+ if(method==='POST'&&route==='/api/delete'){const b=await body(req);if(getSession(req)!==session)return json(res,401,{error:'Sessão expirada ou substituída'});if(!validId(b?.id))return json(res,400,{error:'Identificador inválido'});const removed=transaction(()=>{const r=db.prepare('DELETE FROM records WHERE id=?').run(b.id);if(r.changes)audit('excluir',b.id);return r.changes});if(!removed)return json(res,404,{error:'Registro não encontrado'});return json(res,200,{ok:true})}
  return json(res,404,{error:'Não encontrado'});
  }catch(e){if(!res.headersSent)json(res,400,{error:'Não foi possível processar a operação.'});else res.end()}});
 server.requestTimeout=15000;server.headersTimeout=10000;server.listen(port,'127.0.0.1',()=>console.log('Painel LGPD local: '+origin));
