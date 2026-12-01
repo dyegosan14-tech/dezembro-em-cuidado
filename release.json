@@ -1,6 +1,6 @@
 {
-  "version": "6.9.0",
-  "sourceCommit": "d73895bd9a90b0bbdf93caa82eb4141dd68d5bce",
+  "version": "7.0.0",
+  "sourceCommit": "8293e3a1bfe93e452d5ba857f71d05924ec301c0",
   "files": {
     ".htaccess": "fe5679b857cfbb6203bd7ca29c5fdc351b3487076bb32829ee3fe49996f01998",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13,8 +13,8 @@
     "images/icon-192.png": "6e0962f818aff95d8611b8b2d607af5b1a5923aa3b6720fd50cd61b74950998e",
     "images/icon-512.png": "4c41f5b679aff6c3c3a82222985b574bea24fe137b42d865b62741da861d8c7a",
     "images/qr-portal.svg": "87fa00804d36cdda44db3542c760927b65d7c8318bf0fc05ef0076550b97ee84",
-    "index.html": "28329e8b54309bd93bfa96fe3f176741dc15c88bfa2a05ac49ec39467e6a4d6b",
-    "manifest.webmanifest": "1ff438bb768610781630253aba354db137387383fad59bb512aa0cd6057d8191",
+    "index.html": "4ce068b4a4ab8a148d3a0fe84cdd8640b49ccded19b3587f2d631f44488946e1",
+    "manifest.webmanifest": "bd620c7dcd76e8fcac3800d87b4992048c53b20b48f309a6b7a564e1c7119922",
     "marca.svg": "0f81f08853dfef573da6d99de5539c03d4d3cfda4cbcc751e20ed4052b2e64cb",
     "privacy/index.html": "0e45dd73d9decf0d50d37dc83bfefa4bb023f3221a063856c5e61155f5ecf934",
     "privacy/notice.js": "d726c751b0aca6bc439c30ebc1f5803385607bfa0c6b62c801f2995f994062e0",
@@ -25,17 +25,17 @@
     "src/components/experience.js": "29d13d8f0d32a0eec05d653036d85031612d99230c15b1ffde9a74ccdbd4d71a",
     "src/components/extras.js": "0ef23fc8db1b6d4ba23208012ad348c2c6fa9ce51451f4f99a25c6712395dcc7",
     "src/components/knowledge.js": "944a7c752dac28c525739e285f49863f37084ef7cf2e5816d6203cf26a6bb555",
-    "src/components/search.js": "065e91ff1b5e29016206c1929cb20db1e9ebe316336841acdc9a5ed324e5bdaf",
+    "src/components/search.js": "dfb8f632b893bc980d800bc1abc85b4f35a173de351cbf13b3d5018fb8fa160e",
     "src/data/campaignData.js": "3c8c08e9ed9c48785e518d1a5d26bd6f9497d233332bb369478b39b669048690",
-    "src/data/siteConfig.js": "a5bf901f7e8cf82d95640ed1dc992421e56bf4aa6a73688309864f04d3bae54c",
+    "src/data/siteConfig.js": "e6212a8d84a1fa4aad7b22e4985c2059c14d32db953a14cf49b217859170ee44",
     "src/main.js": "9c647c78deef05ae322d363c715d7aa1d0bb7b1a61f0d43b4b2cb277a8b2c7cf",
-    "src/style.css": "2e4588f0ca4139eeac2255f9ea4b7f7357536de3d9e8a634bac87c672732bad7",
+    "src/style.css": "121456056fec3f033f161553bbee1b6e00613bf856d471692516db0419431123",
     "src/utils/agenda.js": "65e9e5cb40fd1833b95d2ce9471d6c5f9bb8dde0cfaf12ecd4a1516ff89252de",
     "src/utils/animations.js": "5c26efbf20570902ecfc21ab87d6ff5d3da6bbf61fc9d8d1181ca4e33350fc62",
     "src/utils/icons.js": "c4f294d4a814c1cff7e6cfbba671d8c02d80a134c1be0c6e720fc41a311a56f3",
     "src/utils/library.js": "2da596f12e10a7cca81c395fa3eea1ca1b89ad22e33808f7525efae092d4268c",
     "src/utils/navigation.js": "f2116daad17b0edac4238d4134692aee84afdc37577d06fc3219f97870c25f90",
-    "sw-assets.js": "b1f0e184d07fda712aad762ac095ac52c5e3c8ec30bfd299068c1e853ec25dd2",
+    "sw-assets.js": "22aa887ff106cf4c83ddad1618dee4672809d5f7cf247a8bec8c83cf78da0744",
     "sw.js": "6e18a21b9d1bf64b8dc63fb9e38ef8f1f2853e60f44801ba685a29fa22df0e32"
   }
 }
