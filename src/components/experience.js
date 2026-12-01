@@ -13,6 +13,7 @@ export function renderMedia(base){
  $('campaign-media').innerHTML=items.map(([slug,title,file])=>'<article class="media-card"><button type="button" class="media-open" data-media="'+base+'images/'+file+'" data-title="'+title+'" aria-label="Ampliar arte: '+title+'"><img src="'+base+'images/'+file+'" alt="Arte educativa: '+title+'" width="1080" height="1080" loading="lazy"></button><div><h3>'+title+'</h3><a href="'+base+'images/'+file+'" download="campanha-'+slug+'.svg">Baixar arte (SVG)</a></div></article>').join('');
 }
 export function setupBanner(){
+ const ribbon=document.querySelector('.campaign-ribbon');if(ribbon&&'IntersectionObserver' in window){ribbon.classList.add('ribbon-offscreen');new IntersectionObserver(entries=>{for(const e of entries)ribbon.classList.toggle('ribbon-offscreen',!e.isIntersecting)},{rootMargin:'120px 0px'}).observe(ribbon)}
  const hero=document.querySelector('.hero'),motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
  function reset(){hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px')}
  hero.addEventListener('pointermove',e=>{if(motion.matches||!fine.matches)return;const r=hero.getBoundingClientRect();hero.style.setProperty('--hero-x',((e.clientX-r.left)/r.width-.5)*8+'px');hero.style.setProperty('--hero-y',((e.clientY-r.top)/r.height-.5)*6+'px')},{passive:true});
@@ -31,6 +32,7 @@ export function setupApp(base,dev){
  if(!dev&&'serviceWorker' in navigator&&window.isSecureContext){
   const updateStatus=$('update-status'),reload=$('reload-app');let hadController=Boolean(navigator.serviceWorker.controller);let newVersion=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!newVersion){newVersion=true;updateStatus.textContent='Uma nova versão está disponível. Atualize quando terminar a leitura.';reload.hidden=false}hadController=true});reload.onclick=()=>location.reload();
-  navigator.serviceWorker.register(base+'sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)offline.textContent='Conteúdo educativo disponível offline neste dispositivo.'}).catch(()=>{if(navigator.onLine)offline.textContent='Modo offline indisponível neste navegador.'});
+  const register=()=>navigator.serviceWorker.register(base+'sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)offline.textContent='Conteúdo educativo disponível offline neste dispositivo.'}).catch(()=>{if(navigator.onLine)offline.textContent='Modo offline indisponível neste navegador.'});
+  if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
  }
 }
