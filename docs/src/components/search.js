@@ -4,6 +4,7 @@ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 export function setupSearch({guides,faq,materials,sources}){
  const $=id=>document.getElementById(id),dialog=$('global-search'),query=$('global-query'),results=$('global-results'),trigger=$('open-search');
  const index=[
+ {title:'Rede Saúde 365',text:'Plataforma educativa, agenda anual, biblioteca, divulgação e privacidade',theme:'general',target:'#saude365'},
  {title:'Panorama em números',text:'Indicadores de HIV, Aids, melanoma e câncer de pele',theme:'general',target:'#panorama'},
  {title:'Mitos e fatos',text:'Quiz de prevenção',theme:'general',target:'#mitos'},
  {title:'Central de Conhecimento',text:'Trilhas, biblioteca, desafio educativo',theme:'general',target:'#conhecimento'},

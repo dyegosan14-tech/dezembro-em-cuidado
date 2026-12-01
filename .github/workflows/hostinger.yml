@@ -24,16 +24,21 @@ jobs:
         id: check
         env:
           VALIDATED: ${{ github.event.workflow_run.head_sha }}
+          VALIDATED_RUN: ${{ github.event.workflow_run.id }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$VALIDATED" ]; then
-            VALIDATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')"
+            VALIDATED_RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs?branch=main&status=success&per_page=30" --jq '.workflow_runs | map(select(.event=="push" or .event=="workflow_dispatch")) | .[0].id')"
+            [[ "$VALIDATED_RUN" =~ ^[0-9]+$ ]]
+            VALIDATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATED_RUN" --jq '.head_sha')"
           fi
           if [ "$(git rev-parse HEAD)" != "$VALIDATED" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "Revisão antiga; publicação ignorada em segurança."
           else
+            [[ "$VALIDATED_RUN" =~ ^[0-9]+$ ]]
             echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "run-id=$VALIDATED_RUN" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-node@v4
         if: steps.check.outputs.publish == 'true'
@@ -41,8 +46,23 @@ jobs:
           node-version: 22
       - run: node scripts/sync-pages.mjs --check
         if: steps.check.outputs.publish == 'true'
-      - run: node scripts/hostinger.mjs "$RUNNER_TEMP/hostinger-stage"
+      - uses: actions/download-artifact@v4
         if: steps.check.outputs.publish == 'true'
+        with:
+          name: portal-homologacao
+          run-id: ${{ steps.check.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/hostinger-stage
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.publish == 'true'
+        with:
+          name: relatorio-qualidade
+          run-id: ${{ steps.check.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/validated-evidence
+      - name: Conferir pacote homologado e evidências
+        if: steps.check.outputs.publish == 'true'
+        run: node scripts/verify-publication.mjs "$RUNNER_TEMP/hostinger-stage" "$RUNNER_TEMP/validated-evidence"
       - name: Atualizar somente arquivos públicos
         if: steps.check.outputs.publish == 'true'
         run: |

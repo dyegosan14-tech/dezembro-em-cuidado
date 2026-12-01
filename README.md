@@ -160,3 +160,7 @@ Atalho de acessibilidade no cabeçalho (visível ao receber foco em telas menore
 ## V6.9 — Homologação geral
 
 Novo controle de liberação: valida relatório, versão e revisão, testes sem falhas/ignorados/instáveis, auditoria sem gravidade alta/crítica, medições Lighthouse e integridade de todo o pacote. Gera `homologacao.json` dentro do artefato de qualidade; falha bloqueia a sincronização. Lighthouse coleta três medições por página, com mediana das notas disponíveis sinalizada abaixo de 95 como alerta. A aprovação técnica não implica aceite humano ou publicação no domínio externo. Consulte HOMOLOGACAO.md para o checklist de lançamento da V7.0. V6.8: 38 testes aprovados, zero vulnerabilidades, desempenho 89 e demais categorias 100; medições podem variar.
+
+## V7.0 — Consolidação Saúde 365
+
+Entrada unificada de agenda, biblioteca, divulgação e privacidade; identificação da versão no portal e aplicativo (mesmo id e escopo). A sincronização Hostinger baixa o pacote estático e relatório de qualidade da execução aprovada, confere evidência, revisão e hashes, e publica somente o pacote homologado. Consulte RELEASE-7.0.md e HOMOLOGACAO.md. A publicação no domínio externo e a validação institucional continuam independentes. Não foram acrescentados rastreadores, formulários, conteúdo clínico ou novas fotografias.

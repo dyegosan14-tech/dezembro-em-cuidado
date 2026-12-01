@@ -1,4 +1,4 @@
-# Homologação Saúde 365 — preparação da V7.0
+# Homologação Saúde 365 — versão 7.0
 
 ## Controle automático
 - [ ] Evidências unitárias, navegação e PWA completas, sem falhas, instáveis ou ignorados.
@@ -6,6 +6,7 @@
 - [ ] Compilação e espelho estático válidos.
 - [ ] Relatório e manifesto identificam a mesma revisão.
 - [ ] Hashes SHA-256 e lista de arquivos públicos conferidos.
+- [ ] Pacote publicado é o artefato homologado da mesma execução e revisão.
 - [ ] Lighthouse medido três vezes por página; meta 95/100 (alerta, não bloqueio).
 
 Os itens acima são preenchidos pela evidência de cada execução, não por declaração deste documento. Veja `relatorio-qualidade/homologacao.json` no GitHub Actions.

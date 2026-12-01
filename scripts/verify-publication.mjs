@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {checkEvidence,verifyPackage} from './release-gate.mjs';
+const [root,evidence]=process.argv.slice(2);
+if(!root||!evidence)throw Error('Informe pacote e evidências');
+const read=async file=>JSON.parse(await fs.readFile(file,'utf8'));
+const version=(await read('package.json')).version;
+const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const manifest=await read(path.join(root,'release.json')),report=await read(path.join(evidence,'resumo.json')),approval=await read(path.join(evidence,'homologacao.json'));
+if(approval.approved!==true||approval.version!==version||approval.commit!==commit||!Array.isArray(approval.errors)||approval.errors.length)throw Error('Homologação ausente, reprovada ou divergente');
+const result=checkEvidence(report,manifest,{version,commit});
+result.errors.push(...await verifyPackage(root,manifest));
+if(result.errors.length)throw Error(result.errors.join('\n'));
+console.log('Pacote homologado verificado: '+version+' / '+commit);for(const warning of result.warnings)console.log('ATENÇÃO: '+warning);

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Dezembro em Cuidado",
-  "short_name": "Dezembro",
-  "description": "Prevenção, informação e acolhimento.",
+  "name": "Dezembro em Cuidado | Saúde 365",
+  "short_name": "Saúde 365",
+  "description": "Rede educativa de campanhas, prevenção, informação e acolhimento.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
