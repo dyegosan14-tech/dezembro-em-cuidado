@@ -46,20 +46,20 @@ export function setupExtras(){
  let size=Number(read('dec-font',100));if(![100,110,120,130].includes(size))size=100;
  let contrast=read('dec-contrast','false')==='true',dark=read('dec-dark','false')==='true',ribbonPaused=read('dec-ribbon-paused','false')==='true';
  const ribbonMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- function apply(){
+ function apply(persist=false){
   document.documentElement.style.fontSize=size+'%';document.documentElement.dataset.contrast=String(contrast);document.documentElement.dataset.dark=String(dark);
   $('contrast-toggle').setAttribute('aria-pressed',String(contrast));$('dark-toggle').setAttribute('aria-pressed',String(dark));
   document.documentElement.dataset.ribbonPaused=String(ribbonPaused);
   $('ribbon-toggle').disabled=ribbonMotion.matches;
   $('ribbon-toggle').setAttribute('aria-pressed',String(ribbonPaused||ribbonMotion.matches));
   $('ribbon-toggle').textContent=ribbonMotion.matches?'Ondas sem movimento (sistema)':'Pausar ondas';
-  store('dec-ribbon-paused',ribbonPaused);
+  if(persist===true)store('dec-ribbon-paused',ribbonPaused);
   $('font-down').disabled=size===100;$('font-up').disabled=size===130;
-  $('access-status').textContent='Fonte '+size+'%';store('dec-font',size);store('dec-contrast',contrast);store('dec-dark',dark)
+  $('access-status').textContent='Fonte '+size+'%';if(persist===true){store('dec-font',size);store('dec-contrast',contrast);store('dec-dark',dark)}
  }
- $('font-down').onclick=()=>{size=Math.max(100,size-10);apply()};$('font-up').onclick=()=>{size=Math.min(130,size+10);apply()};
- $('contrast-toggle').onclick=()=>{contrast=!contrast;apply()};$('dark-toggle').onclick=()=>{dark=!dark;apply()};
- $('ribbon-toggle').onclick=()=>{ribbonPaused=!ribbonPaused;apply()};
+ $('font-down').onclick=()=>{size=Math.max(100,size-10);apply(true)};$('font-up').onclick=()=>{size=Math.min(130,size+10);apply(true)};
+ $('contrast-toggle').onclick=()=>{contrast=!contrast;apply(true)};$('dark-toggle').onclick=()=>{dark=!dark;apply(true)};
+ $('ribbon-toggle').onclick=()=>{ribbonPaused=!ribbonPaused;apply(true)};
  ribbonMotion.addEventListener?.('change',apply);
- $('access-reset').onclick=()=>{size=100;contrast=false;dark=false;ribbonPaused=false;apply()};apply();
+ $('access-reset').onclick=()=>{size=100;contrast=false;dark=false;ribbonPaused=false;apply(true)};apply();
 }

@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+test.beforeEach(async({page},info)=>{if(!info.title.includes('central de privacidade'))await page.addInitScript(()=>{try{localStorage.setItem('dec-privacy-notice-v1','ack')}catch{}});});
 test('temas, quiz, FAQ, ABCDE, acessibilidade e mobile',async({page})=>{
  await page.goto('/');await expect(page.locator('h1')).toContainText('Cuidar da vida');
  await page.locator('.hero-switch [data-theme-choice=orange]').click();await expect(page.locator('h1')).toContainText('Sua pele');
@@ -37,4 +38,6 @@ test('atalhos, busca de dúvidas e compartilhamento por campanha',async({page})=
  await page.locator('.hero-switch [data-theme-choice=red]').click();await expect(page.locator('#share-whatsapp')).toHaveAttribute('href',/campanha%3Dvermelho/);
 });
 
-test('infográfico e artes educativas',async({page})=>{await page.goto('/');await expect(page.locator('#infographic .chart-card')).toHaveCount(2);await expect(page.locator('#campaign-media .media-card')).toHaveCount(3);await page.locator('.hero-switch [data-theme-choice=orange]').click();await expect(page.locator('#infographic .chart-card')).toHaveCount(1);await expect(page.locator('#infographic')).toContainText('263.280');await expect(page.locator('.qr-panel img')).toHaveJSProperty('complete',true);});
+test('infográfico e artes educativas',async({page})=>{await page.goto('/');await expect(page.locator('#infographic .chart-card')).toHaveCount(2);await expect(page.locator('#campaign-media .media-card')).toHaveCount(3);await page.locator('.hero-switch [data-theme-choice=orange]').click();await expect(page.locator('#infographic .chart-card')).toHaveCount(1);await expect(page.locator('#infographic')).toContainText('263.280');await page.locator('.qr-panel img').scrollIntoViewIfNeeded();await expect.poll(()=>page.locator('.qr-panel img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();});
+
+test('central de privacidade e limpeza local',async({page})=>{await page.goto('/');await expect(page.locator('#privacy-notice')).toBeVisible();await page.locator('#privacy-dismiss').click();await expect(page.locator('#privacy-notice')).toBeHidden();await page.locator('.hero-switch [data-theme-choice=red]').click();await page.locator('#privacy-footer-link').click();await expect(page.locator('h1')).toContainText('Seus dados.');await page.locator('#clear-preferences').click();expect(await page.evaluate(()=>localStorage.getItem('dec-theme'))).toBeNull();await page.locator('#reset-notice').click();await page.goto('/');await expect(page.locator('#privacy-notice')).toBeVisible();});

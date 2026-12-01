@@ -8,8 +8,9 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  if(req.mode==='navigate'){
-  if(url.pathname!==scope.pathname&&url.pathname!==scope.pathname+'index.html')return;
-  event.respondWith(fetch(req).catch(()=>caches.open(key).then(c=>c.match(new URL('index.html',scope).href)).then(r=>r||Response.error())));
+  const relative=url.pathname.slice(scope.pathname.length);const target=relative===''||relative==='index.html'?'index.html':relative==='privacy/'||relative==='privacy/index.html'?'privacy/index.html':null;
+  if(!target)return;
+  event.respondWith(fetch(req).catch(()=>caches.open(key).then(c=>c.match(new URL(target,scope).href)).then(r=>r||Response.error())));
   return;
  }
  if(!self.PWA_ASSETS.some(p=>new URL(p,scope).href===url.href))return;
