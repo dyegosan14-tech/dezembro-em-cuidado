@@ -1,5 +1,5 @@
 // Única configuração pública de endereços. Nenhum segredo.
-export const site={primary:'https://patient-tan-wren-82.hostingersite.com/',githubPages:'https://dyegosan14-tech.github.io/dezembro-em-cuidado/',qr:'https://patient-tan-wren-82.hostingersite.com/index.html#inicio',version:'5.5.0',officialCalendar:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude'};
+export const site={primary:'https://patient-tan-wren-82.hostingersite.com/',githubPages:'https://dyegosan14-tech.github.io/dezembro-em-cuidado/',qr:'https://patient-tan-wren-82.hostingersite.com/index.html#inicio',version:'6.0.0',officialCalendar:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude'};
 export const officialServices=[
  {title:'Unidades do SUS',text:'Consulte estabelecimentos e rotas pelo Meu SUS Digital.',url:'https://meususdigital.saude.gov.br/'},
  {title:'PEP — atendimento imediato',text:'Após possível exposição ao HIV, procure atendimento imediatamente; até 72 horas.',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/pep'},

@@ -120,3 +120,7 @@ A auditoria da 5.3 identificou 17 vulnerabilidades de desenvolvimento (14 altas)
 ## V5.5 — Rede Saúde 365
 
 Outubro Rosa e Novembro Azul no calendário, busca e rodapé; cartões vetoriais locais, exportação ICS anual com 12 eventos mensais sem alarmes e sem coleta de dados, galeria renderizada uma única vez. Links externos abrem por iniciativa do visitante. Preservadas as fotografias atuais. Dependências Vite 6.4.6 e LHCI 0.16.1 incorporadas após homologação anterior.
+
+## Versão 6.0 — Saúde 365
+
+Consolidação das etapas 5.5–6.0: integração de Outubro Rosa e Novembro Azul, agenda ICS anual, otimização da renderização de galeria, metadados SEO e compartilhamento social, relatório local de armazenamento sem valores das preferências, matriz de riscos e indicadores CSV agregados. Os portais externos abrem por iniciativa do visitante. O painel permanece local e não faz parte da publicação pública. O aviso de privacidade 0.4 ainda é minuta; controlador/canal de privacidade e auditoria da hospedagem pendentes. Fotografias existentes preservadas; cartões novos usam laços vetoriais. Não é certificação de conformidade nem revisão jurídica definitiva. O calendário anual é uma agenda educativa, não recomendação individual de saúde.

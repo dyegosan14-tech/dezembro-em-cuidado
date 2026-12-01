@@ -24,3 +24,7 @@ Indicadores de riscos com matriz interna (probabilidade × impacto, prioridade a
 ## V5.4
 
 Validação de datas de calendário e ordem de prazo manual; identificadores UUID v4; transações atômicas de criação, edição, checklist e exclusão com auditoria; secure_delete e timeout de bloqueio SQLite. A exclusão não garante eliminação de cópias em backups ou SSD. O painel permanece local e não recebe dados identificáveis de titulares.
+
+## V6.0
+
+Matriz 3×3 de riscos em aberto e exportação CSV de contagens por módulo, sem descrições, títulos ou nomes de pessoas. A matriz é classificação administrativa interna; não substitui avaliação de impacto. Relatórios permanecem no computador autorizado.
