@@ -14,7 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - name: Instalar dependências
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: resolved-package-lock
@@ -44,3 +50,49 @@ jobs:
           path: .lighthouseci
           include-hidden-files: true
           if-no-files-found: ignore
+
+  commit-lockfile:
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verificar se falta lockfile na revisão atual
+        id: check
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ] || [ -f package-lock.json ]; then
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.generate == 'true'
+        with:
+          name: resolved-package-lock
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.generate == 'true'
+        with:
+          node-version: 22
+      - name: Validar instalação determinística
+        if: steps.check.outputs.generate == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Versionar lockfile real e solicitar nova validação
+        if: steps.check.outputs.generate == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: versionar lockfile npm validado"
+          git push origin HEAD:main
+          gh workflow run quality.yml --ref main

@@ -1,2 +1,2 @@
-self.PWA_VERSION="5.0.1";
+self.PWA_VERSION="5.1.0";
 self.PWA_ASSETS=["images/campanha.webp","images/dezembro-laranja.svg","images/dezembro-vermelho.svg","images/divulgacao-ambos.svg","images/divulgacao-laranja.svg","images/divulgacao-vermelho.svg","images/icon-192.png","images/icon-512.png","images/qr-portal.svg","index.html","manifest.webmanifest","marca.svg","privacy/index.html","privacy/notice.js","privacy/privacy.css","privacy/privacy.js","src/components/experience.js","src/components/extras.js","src/components/knowledge.js","src/data/campaignData.js","src/data/siteConfig.js","src/main.js","src/style.css","src/utils/animations.js","src/utils/icons.js","src/utils/navigation.js"];

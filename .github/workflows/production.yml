@@ -1,0 +1,16 @@
+name: Verificar portal em produção
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 12 * * *'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-hostinger.mjs

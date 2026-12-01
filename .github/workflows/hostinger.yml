@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +21,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Verificar revisão validada
+        id: check
         env:
           VALIDATED: ${{ github.event.workflow_run.head_sha }}
           GH_TOKEN: ${{ github.token }}
@@ -28,17 +29,30 @@ jobs:
           if [ -z "$VALIDATED" ]; then
             VALIDATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')"
           fi
-          test "$(git rev-parse HEAD)" = "$VALIDATED"
+          if [ "$(git rev-parse HEAD)" != "$VALIDATED" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Revisão antiga; publicação ignorada em segurança."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.publish == 'true'
         with:
           node-version: 22
       - run: node scripts/sync-pages.mjs --check
+        if: steps.check.outputs.publish == 'true'
       - run: node scripts/hostinger.mjs "$RUNNER_TEMP/hostinger-stage"
+        if: steps.check.outputs.publish == 'true'
       - name: Atualizar somente arquivos públicos
+        if: steps.check.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin hostinger
+          git fetch origin main hostinger
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "Uma revisão mais recente foi enviada; ignorando publicação antiga."
+            exit 0
+          fi
           git worktree add --detach "$RUNNER_TEMP/hostinger-work" origin/hostinger
           rsync -a --delete --exclude=.git "$RUNNER_TEMP/hostinger-stage/" "$RUNNER_TEMP/hostinger-work/"
           cd "$RUNNER_TEMP/hostinger-work"
