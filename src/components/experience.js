@@ -28,6 +28,8 @@ export function setupApp(base,dev){
  btn.addEventListener('click',async()=>{if(!prompt)return;const p=prompt;prompt=null;btn.hidden=true;try{await p.prompt();const choice=await p.userChoice;status.textContent=choice.outcome==='accepted'?'Instalação solicitada.':'Instalação cancelada. Você pode usar o menu do navegador.'}catch{status.textContent='Use o menu do navegador para instalar.'}});
  window.addEventListener('appinstalled',()=>{btn.hidden=true;status.textContent='Aplicativo instalado.'});
  if(!dev&&'serviceWorker' in navigator&&window.isSecureContext){
+  const updateStatus=$('update-status'),reload=$('reload-app');let hadController=Boolean(navigator.serviceWorker.controller);let newVersion=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!newVersion){newVersion=true;updateStatus.textContent='Uma nova versão está disponível. Atualize quando terminar a leitura.';reload.hidden=false}hadController=true});reload.onclick=()=>location.reload();
   navigator.serviceWorker.register(base+'sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)offline.textContent='Conteúdo educativo disponível offline neste dispositivo.'}).catch(()=>{if(navigator.onLine)offline.textContent='Modo offline indisponível neste navegador.'});
  }
 }

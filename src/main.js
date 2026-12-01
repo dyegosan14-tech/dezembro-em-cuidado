@@ -3,6 +3,7 @@ import { icon } from './utils/icons.js';
 import { renderExtras, renderCarousel, renderQuizResult, setupExtras } from './components/extras.js';
 import { animateNumbers } from './utils/animations.js';
 import { setupNavigation } from './utils/navigation.js';
+import { setupSearch } from './components/search.js';
 import { setupKnowledge, renderKnowledge, setupGallery } from './components/knowledge.js';
 import { renderInfographic, renderMedia, setupApp, setupBanner } from './components/experience.js';
 
@@ -36,7 +37,7 @@ function render(){document.documentElement.dataset.theme=theme;renderSwitches();
 document.addEventListener('click',e=>{const t=e.target.closest('[data-theme-choice]');if(t){const group=t.parentElement, next=t.dataset.themeChoice;if(next!==theme){theme=next;try{localStorage.setItem('dec-theme',theme);}catch{}render();group.querySelector(`[data-theme-choice="${theme}"]`)?.focus();$('theme-status').textContent=`Campanha ${modes[theme].label} selecionada`;}return;}const b=e.target.closest('[data-question]');if(b&&!answers.has(b.dataset.question)){const q=questions.find(x=>x.id===b.dataset.question);answers.set(q.id,b.dataset.answer==='true');showAnswer(q);updateScore();refreshIcons();}});
 $('reset-quiz').addEventListener('click',()=>{questions.filter(visible).forEach(q=>answers.delete(q.id));renderQuiz();refreshIcons();});
 $('menu-toggle').addEventListener('click',()=>{const b=$('menu-toggle');const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));$('nav').classList.toggle('open',!open);});$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('menu-toggle').setAttribute('aria-expanded','false');$('nav').classList.remove('open');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').focus();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').focus();}});
 // Motion: one-shot animations, with reduced-motion preference and progressive enhancement.
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let revealObserver;
@@ -65,6 +66,7 @@ backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduceMoti
 setupExtras();
 setupNavigation();
 setupKnowledge();setupGallery();
+setupSearch({guides,faq,materials,sources});
 setupBanner();
 setupApp(assetBase,Boolean(import.meta.env?.DEV));
 $('sources').innerHTML=Object.values(sources).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ${icon('arrow-up-right')}</a>`).join('');document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));render();
