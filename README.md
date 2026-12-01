@@ -128,3 +128,7 @@ Consolidação das etapas 5.5–6.0: integração de Outubro Rosa e Novembro Azu
 ## V6.1 — agenda personalizável e indexação
 
 A agenda ICS permite exportar todos os meses ou somente um mês, mantendo URLs e datas de início/fim de cada evento. Impressão/salvamento PDF pelo navegador apresenta apenas a agenda selecionada e restaura os filtros depois. Os portais de outubro e novembro continuam com os endereços originais. O pacote Hostinger gera sitemap.xml e robots.txt para o domínio principal; ambos integram o manifesto de integridade. O sitemap lista apenas páginas públicas próprias, não portais externos. Não é garantia de indexação ou publicação em produção. Não foram acrescentados rastreadores ou dados pessoais.
+
+## V6.2 — qualidade da publicação e agenda mobile
+
+Atalho para os três meses com portais próprios, controles responsivos e cabeçalho de impressão com ano/mês, incluindo os endereços externos no papel. Novos testes constroem um pacote temporário com o script de hospedagem, comparam hashes de todos os arquivos, verificam canonical, sitemap e robots, e executam a agenda em largura de 390px sob a política CSP extraída do .htaccess. A simulação HTTP local verifica apenas os arquivos permitidos e não comprova a configuração real do Apache/Hostinger. Os testes não acessam os portais externos; a auditoria semanal de links permanece responsável por sinalizar falhas de rede. Não foram adicionados rastreadores. Canal real de privacidade e verificação de produção pendentes.
