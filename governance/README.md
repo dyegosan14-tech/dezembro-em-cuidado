@@ -28,3 +28,7 @@ Validação de datas de calendário e ordem de prazo manual; identificadores UUI
 ## V6.0
 
 Matriz 3×3 de riscos em aberto e exportação CSV de contagens por módulo, sem descrições, títulos ou nomes de pessoas. A matriz é classificação administrativa interna; não substitui avaliação de impacto. Relatórios permanecem no computador autorizado.
+
+## V6.4 — Gestão editorial
+
+Novo módulo no banco existente, sem migração destrutiva: título, campanha, referência pública HTTPS sem parâmetros ou fragmentos, data de revisão, próxima revisão, notas e status. Concluir requer fonte e datas válidas. O painel lista revisões previstas para hoje ou vencidas inclusive de conteúdos concluídos (revisões recorrentes). Exporta plano editorial JSON e inclui indicadores agregados no CSV. Não busca URLs no servidor, não modifica arquivos públicos, não publica, não aprova conteúdo médico; a alteração de conteúdo continua por revisão de código e testes. Não inserir dados pessoais nem segredos. O painel continua restrito ao loopback.

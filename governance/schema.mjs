@@ -10,7 +10,9 @@ export const checklist=[
  ['incident','Estabelecer resposta a incidentes','Art. 48'],
  ['review','Revisar evidências e governança periodicamente','Art. 50']
 ];
+export const editorialCampaigns=['Saúde 365','Outubro Rosa','Novembro Azul','Dezembro Vermelho','Dezembro Laranja','Privacidade'];
 export const types={
+ editorial:{title:'Gestão editorial',fields:[['title','Título do conteúdo'],['campaign','Campanha'],['sourceUrl','Endereço público da referência'],['reviewed','Data da revisão'],['nextReview','Próxima revisão'],['notes','Notas editoriais sem dados pessoais']]},
  inventory:{title:'Inventário de tratamento',fields:[['title','Operação'],['purpose','Finalidade'],['basis','Base legal (a validar)'],['retention','Retenção'],['recipient','Destinatário / categoria']]},
  risk:{title:'Gestão de riscos',fields:[['title','Risco'],['likelihood','Probabilidade'],['impact','Impacto'],['mitigation','Mitigação']]},
  incident:{title:'Registro interno de incidentes',fields:[['title','Categoria ou resumo sem identificação'],['detected','Data de identificação'],['severity','Gravidade preliminar'],['action','Medidas e avaliação']]},
@@ -23,9 +25,15 @@ export function validate(type,input){
  const result={};for(const [key] of types[type].fields){
   if(typeof input[key]!=='string')throw Error('Campo inválido: '+key);
   const val=input[key].trim();if(val.length>500||key==='title'&&!val)throw Error('Tamanho inválido: '+key);
-  if(['detected','received','deadline'].includes(key)&&val&&!validDate(val))throw Error('Data inválida');
+  if(['detected','received','deadline','reviewed','nextReview'].includes(key)&&val&&!validDate(val))throw Error('Data inválida');
   if(['likelihood','impact','severity'].includes(key)&&!['Baixa','Média','Alta'].includes(val))throw Error('Classificação inválida');
   result[key]=val;
+ }
+ if(type==='editorial'){
+  if(!editorialCampaigns.includes(result.campaign))throw Error('Campanha inválida');
+  if(result.sourceUrl){let url;try{url=new URL(result.sourceUrl)}catch{throw Error('Referência inválida')}if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Use uma URL HTTPS pública sem credenciais, parâmetros ou fragmentos');}
+  if(result.reviewed&&result.nextReview&&result.nextReview<result.reviewed)throw Error('Próxima revisão anterior à revisão realizada');
+  if(input.status==='Concluído'&&(!result.sourceUrl||!result.reviewed||!result.nextReview))throw Error('Informe referência, revisão e próxima revisão antes de concluir');
  }
  if(type==='request'&&result.received&&result.deadline&&result.deadline<result.received)throw Error('Prazo anterior ao recebimento');
  if(!statuses.includes(input.status))throw Error('Status inválido');result.status=input.status;return result;

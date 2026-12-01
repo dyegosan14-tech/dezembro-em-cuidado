@@ -136,3 +136,7 @@ Atalho para os três meses com portais próprios, controles responsivos e cabeç
 ## V6.3 — Biblioteca Saúde 365
 
 Organiza os materiais, perguntas e referências já utilizadas pelo conteúdo, mais os portais Outubro Rosa e Novembro Azul, com filtros por categoria, instituição e busca sem acentos. Exporta referências distintas em TXT, sem incluir termos de busca; o arquivo pode revelar interesses pela seleção. Nenhum conteúdo médico novo foi introduzido. Filtros não persistem nem são enviados. Aviso de privacidade 0.5 registra a mudança. Testes unitários e de navegação adicionados. A identidade do controlador/canal continua pendente.
+
+## V6.4 — Gestão editorial local
+
+Módulo interno de controle de fontes e revisão por campanha, com datas, status, indicadores, lista de revisões próximas/vencidas (hoje ou anteriores) e exportação JSON. Validação de referência HTTPS pública e datas; conclusão não equivale a publicação. Mantém banco existente, autenticação e auditoria do painel local. Nenhum acesso administrativo adicionado ao site público. Consulte governance/README.md. Não foram inseridos novos dados médicos nem referências não verificadas.
