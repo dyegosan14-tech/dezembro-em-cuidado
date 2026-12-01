@@ -56,7 +56,7 @@ export function setupExtras(){
   $('ribbon-toggle').textContent=ribbonMotion.matches?'Ondas sem movimento (sistema)':'Pausar ondas';
   if(persist===true)store('dec-ribbon-paused',ribbonPaused);
   $('font-down').disabled=size===100;$('font-up').disabled=size===130;
-  $('access-status').textContent='Fonte '+size+'%';if(persist===true){store('dec-font',size);store('dec-contrast',contrast);store('dec-dark',dark)}
+  $('access-status').textContent='Fonte '+size+'% · '+(contrast?'Alto contraste ativo':'Contraste padrão')+' · '+(dark?'Modo escuro ativo':'Modo claro')+' · '+(ribbonPaused||ribbonMotion.matches?'Ondas pausadas':'Ondas animadas');if(persist===true){store('dec-font',size);store('dec-contrast',contrast);store('dec-dark',dark)}
  }
  $('font-down').onclick=()=>{size=Math.max(100,size-10);apply(true)};$('font-up').onclick=()=>{size=Math.min(130,size+10);apply(true)};
  $('contrast-toggle').onclick=()=>{contrast=!contrast;apply(true)};$('dark-toggle').onclick=()=>{dark=!dark;apply(true)};

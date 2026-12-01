@@ -38,7 +38,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-theme-choi
 $('reset-quiz').addEventListener('click',()=>{questions.filter(visible).forEach(q=>answers.delete(q.id));renderQuiz();refreshIcons();});
 $('menu-toggle').addEventListener('click',()=>{const b=$('menu-toggle');const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));$('nav').classList.toggle('open',!open);});$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('menu-toggle').setAttribute('aria-expanded','false');$('nav').classList.remove('open');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').focus();}});
-// Motion: one-shot animations, with reduced-motion preference and progressive enhancement.
+// Move keyboard focus to meaningful in-page targets without trapping Tab.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.getAttribute('href')==='#')return;const id=a.getAttribute('href').slice(1),target=$(id);if(!target)return;if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');target.focus({preventScroll:true});});
+ // Motion: one-shot animations, with reduced-motion preference and progressive enhancement.
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let revealObserver;
 function animateTheme(){
