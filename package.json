@@ -1,6 +1,6 @@
 {
   "name": "portal-dezembro",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "check:pages": "node scripts/sync-pages.mjs --check",
     "test:e2e": "playwright test",
     "audit": "lhci autorun",
-    "test:pwa": "playwright test --config=playwright.pwa.config.js"
+    "test:pwa": "playwright test --config=playwright.pwa.config.js",
+    "lgpd:admin": "node governance/server.mjs"
   },
   "devDependencies": {
     "vite": "6.4.1",

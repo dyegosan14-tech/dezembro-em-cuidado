@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validate,checklist} from '../governance/schema.mjs';
+import {spawn} from 'node:child_process';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomBytes} from 'node:crypto';
+test('governança: valida classificação e checklist',()=>{assert.equal(checklist.length,10);assert.throws(()=>validate('risk',{title:'teste',likelihood:'inválido',impact:'Alta',mitigation:'',status:'Pendente'}));assert.equal(validate('inventory',{title:'Hospedagem',purpose:'Disponibilização',basis:'A validar',retention:'',recipient:'',status:'Pendente'}).title,'Hospedagem')});
+test('governança: acesso, CSRF e persistência administrativa',async()=>{const dir=mkdtempSync(join(tmpdir(),'lgpd-test-'));const port=4200+Math.floor(Math.random()*2000),url='http://127.0.0.1:'+port,password=randomBytes(24).toString('hex');const child=spawn(process.execPath,['governance/server.mjs'],{env:{...process.env,LGPD_PORT:String(port),LGPD_ADMIN_PASSWORD:password,LGPD_DATA_DIR:dir},stdio:['ignore','pipe','pipe']});try{
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Servidor não iniciou')),10000);child.stdout.on('data',b=>{if(b.toString().includes('Painel LGPD local')){clearTimeout(timer);resolve()}});child.once('exit',code=>{clearTimeout(timer);reject(Error('Servidor encerrou: '+code))})});
+ assert.equal((await fetch(url+'/api/state')).status,401);
+ const login=await fetch(url+'/api/login',{method:'POST',headers:{Origin:url,'Content-Type':'application/json'},body:JSON.stringify({password})});assert.equal(login.status,200);const {csrf}=await login.json(),cookie=login.headers.get('set-cookie').split(';')[0];const hdr={Cookie:cookie,Origin:url,'Content-Type':'application/json','X-CSRF-Token':csrf};
+ assert.equal((await fetch(url+'/api/checklist',{method:'POST',headers:{...hdr,'X-CSRF-Token':'errado'},body:JSON.stringify({id:'controller',done:true})})).status,403);
+ assert.equal((await fetch(url+'/api/checklist',{method:'POST',headers:hdr,body:JSON.stringify({id:'controller',done:true})})).status,200);
+ const rec=await fetch(url+'/api/records',{method:'POST',headers:hdr,body:JSON.stringify({type:'risk',fields:{title:'Teste de segurança',likelihood:'Média',impact:'Alta',mitigation:'Revisar',status:'Pendente'}})});assert.equal(rec.status,200);
+ const data=await (await fetch(url+'/api/state',{headers:{Cookie:cookie}})).json();assert.equal(data.records.length,1);assert.equal(data.checklist.find(x=>x.id==='controller').done,true);
+ assert.equal((await fetch(url+'/governance.sqlite',{headers:{Cookie:cookie}})).status,404);
+ assert.equal((await fetch(url+'/api/logout',{method:'POST',headers:hdr,body:'{}'})).status,200);assert.equal((await fetch(url+'/api/state',{headers:{Cookie:cookie}})).status,401);
+ }finally{child.kill();if(child.exitCode===null)await new Promise(r=>child.once('exit',r));rmSync(dir,{recursive:true,force:true})}});

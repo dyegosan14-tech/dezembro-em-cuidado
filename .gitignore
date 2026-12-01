@@ -5,3 +5,10 @@ dist/
 playwright-report/
 test-results/
 .lighthouseci/
+
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*

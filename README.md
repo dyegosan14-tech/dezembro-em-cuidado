@@ -84,3 +84,7 @@ Infográficos sem misturar indicadores de unidades ou períodos diferentes; arte
 ## Versão 4.1 — Central de Privacidade (etapa inicial)
 
 A página `/privacy/index.html` documenta os tratamentos identificados no código, armazenamento local e direitos LGPD; inclui controles de exclusão, aviso de ciência não confundido com consentimento e modelo de solicitação sem coleta de dados. Removido o carregamento automático de fontes externas. Não existe canal DPO configurado, formulário de envio, registro de protocolos ou certificação de conformidade. Consulte `LGPD-PENDENCIAS.md` antes da publicação institucional. A Hostinger recebe a mesma central e mantém seu domínio e QR existentes. O teste do QR agora rola até a imagem lazy-loaded antes de verificar dimensões.
+
+## Versão 4.2 — Governança LGPD local
+
+Créditos de desenvolvimento no rodapé da campanha e da Central de Privacidade: Dyego Santos, pessoa física. O crédito não identifica automaticamente o controlador. Painel administrativo separado do site público em `governance/`, com SQLite local, autenticação, sessão, checklist, inventário, riscos, registros internos não identificáveis de incidentes/solicitações, auditoria e exportação JSON. Requer Node.js 22.13+; consulte `governance/README.md`. Não enviar a pasta administrativa nem o banco para a Hostinger. O canal real do titular continua pendente de configuração.
