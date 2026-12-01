@@ -29,7 +29,7 @@ function filterFaq(){
  $('faq-empty').hidden=count!==0;
  $('faq-clear').disabled=!query;
 }
-const shareBase='https://dyegosan14-tech.github.io/dezembro-em-cuidado/';
+const shareBase='https://patient-tan-wren-82.hostingersite.com/';
 const shareTitles={both:'Dezembro em cuidado — prevenção e acolhimento',red:'Dezembro Vermelho — prevenção e acolhimento',orange:'Dezembro Laranja — proteção da pele'};
 const shareSlugs={both:'ambos',red:'vermelho',orange:'laranja'};
 let shareTheme='both';

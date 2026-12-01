@@ -1,0 +1,13 @@
+DirectoryIndex index.html
+<IfModule mod_mime.c>
+ AddType application/manifest+json .webmanifest
+ AddType application/javascript .js
+ AddType image/svg+xml .svg
+ AddType image/webp .webp
+</IfModule>
+<IfModule mod_headers.c>
+ <FilesMatch "^(index\.html|sw\.js|sw-assets\.js|manifest\.webmanifest)$">
+  Header set Cache-Control "no-cache, must-revalidate"
+ </FilesMatch>
+ Header always set X-Content-Type-Options "nosniff"
+</IfModule>
