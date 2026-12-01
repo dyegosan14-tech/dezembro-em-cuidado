@@ -15,6 +15,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-package-lock
+          path: package-lock.json
       - run: npm test
       - name: Auditoria de dependências (relatório)
         run: npm audit --audit-level=high

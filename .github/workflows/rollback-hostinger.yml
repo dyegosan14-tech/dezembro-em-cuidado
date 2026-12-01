@@ -1,0 +1,43 @@
+name: Recuperar versão Hostinger
+on:
+  workflow_dispatch:
+    inputs:
+      previous_commit:
+        description: "SHA completo de um commit anterior da branch hostinger"
+        required: true
+        type: string
+      confirmation:
+        description: "Digite RECUPERAR para confirmar a publicação de versão anterior"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: hostinger-publication
+  cancel-in-progress: false
+jobs:
+  rollback:
+    if: inputs.confirmation == 'RECUPERAR'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hostinger
+          fetch-depth: 0
+      - name: Restaurar árvore pública com novo commit
+        env:
+          TARGET: ${{ inputs.previous_commit }}
+        run: |
+          [[ "$TARGET" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$TARGET" HEAD
+          git cat-file -e "$TARGET:index.html"
+          if git cat-file -e "$TARGET:governance/server.mjs" 2>/dev/null; then
+            echo "Recusando revisão contendo painel administrativo"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git read-tree --reset -u "$TARGET"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "deploy: recuperar versão pública $TARGET"
+          git push origin HEAD:hostinger
