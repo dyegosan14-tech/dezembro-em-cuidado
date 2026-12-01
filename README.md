@@ -168,3 +168,7 @@ Entrada unificada de agenda, biblioteca, divulgação e privacidade; identifica�
 ## V7.0.1 — Marca no cabeçalho
 
 Substitui apenas o ícone de coração do cabeçalho pelo logo da Narciso Enxovais fornecido pelo desenvolvedor, em WebP local (126 × 144 pixels). Preserva o nome Dezembro em Cuidado, rodapé, créditos e demais campanhas. Cache offline atualizado; teste de imagem e largura de cabeçalho em desktop e mobile. A inclusão visual não estabelece por si só identidade do controlador LGPD ou vínculo formal.
+
+## V7.0.2 — Identificação institucional e logo animado
+
+Identificação no início da campanha: CAMPANHA DE CONSCIENTIZAÇÃO/ NARCISO ENXOVAIS 2026. Logo original com flutuação vertical discreta de 3px a cada 4 segundos, sem brilho ou pulsação. Controle de pausa existente abrange ondas e logo; movimento reduzido do sistema desativa a animação. Nenhuma nova chave de armazenamento. Cache e testes atualizados.
