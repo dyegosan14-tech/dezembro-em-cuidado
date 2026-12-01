@@ -1,0 +1,17 @@
+DirectoryIndex index.html
+<IfModule mod_mime.c>
+ AddType application/manifest+json .webmanifest
+ AddType application/javascript .js
+ AddType image/svg+xml .svg
+ AddType image/webp .webp
+</IfModule>
+<IfModule mod_headers.c>
+ <FilesMatch "^(index\.html|sw\.js|sw-assets\.js|manifest\.webmanifest)$">
+  Header set Cache-Control "no-cache, must-revalidate"
+ </FilesMatch>
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "no-referrer"
+ Header always set X-Frame-Options "DENY"
+ Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+ Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+</IfModule>

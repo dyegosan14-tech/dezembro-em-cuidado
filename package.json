@@ -1,10 +1,10 @@
 {
   "name": "portal-dezembro",
-  "version": "4.2.2",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -16,11 +16,15 @@
     "test:e2e": "playwright test",
     "audit": "lhci autorun",
     "test:pwa": "playwright test --config=playwright.pwa.config.js",
-    "lgpd:admin": "node governance/server.mjs"
+    "lgpd:admin": "node governance/server.mjs",
+    "prepare:hostinger": "node scripts/hostinger.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "vite": "6.4.1",
     "@playwright/test": "1.56.1",
-    "@lhci/cli": "0.15.1"
+    "@lhci/cli": "0.15.1",
+    "axe-core": "4.10.3",
+    "jsqr": "1.4.0"
   }
 }

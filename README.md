@@ -88,3 +88,11 @@ A página `/privacy/index.html` documenta os tratamentos identificados no códig
 ## Versão 4.2 — Governança LGPD local
 
 Créditos de desenvolvimento no rodapé da campanha e da Central de Privacidade: Dyego Santos, pessoa física. O crédito não identifica automaticamente o controlador. Painel administrativo separado do site público em `governance/`, com SQLite local, autenticação, sessão, checklist, inventário, riscos, registros internos não identificáveis de incidentes/solicitações, auditoria e exportação JSON. Requer Node.js 22.13+; consulte `governance/README.md`. Não enviar a pasta administrativa nem o banco para a Hostinger. O canal real do titular continua pendente de configuração.
+
+## Versão 5.0 — conhecimento e Saúde 365
+
+Mantém identidade, fotografias/ilustrações existentes e animações. Adiciona menu inferior mobile, trilhas, biblioteca pesquisável, desafio em dois níveis, calendário anual com fonte oficial, serviços do SUS, galeria ampliável, PNG local e impressão/salvar PDF pelo navegador. Não registra respostas nem localização. Histórico da política e headers defensivos para Hostinger. A auditoria axe verifica violações críticas, e jsQR testa o endereço do QR. O workflow de links sinaliza falhas para revisão, sem presumir que bloqueios HTTP sejam links quebrados.
+
+### Publicação
+
+A validação gera artefato `portal-homologacao`. Após sucesso do workflow de qualidade em push de main, o workflow `Sincronizar hospedagem Hostinger` prepara os arquivos estáticos e atualiza a branch hostinger sem enviar o painel administrativo. O deploy externo requer Git/auto-deploy configurado na Hostinger. Caso necessário, execute manualmente o workflow após validação do mesmo SHA. Histórico da branch permite rollback: use o painel Git da hospedagem ou reverta o commit de origem, valide e publique novamente; não force push. A configuração de URLs está em src/data/siteConfig.js. A geração do lockfile possui workflow manual, que disponibiliza um artefato para revisão e commit; não há lockfile fabricado. Para publicação definitiva ainda são necessárias auditoria da hospedagem, identificação do responsável/canal e revisão jurídica. Não foi criada uma série histórica de indicadores sem fontes comparáveis.
