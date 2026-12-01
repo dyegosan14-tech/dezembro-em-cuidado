@@ -17,4 +17,16 @@ for(const [file,mime,marker] of checks){
  }catch(e){console.log('REVISAR '+file+' '+e.message);failures++}
 }
 if(!releaseManifest){console.log('REVISAR: manifesto de integridade ausente');failures++}else for(const [file,sha] of Object.entries(contentHashes)){if(file==='release.json')continue;if(releaseManifest[file]!==sha){console.log('REVISAR: conteúdo divergente do manifesto: '+file);failures++}}
+// Arquivos internos da publicação: validar os bytes dos assets, sem seguir caminhos arbitrários.
+if(releaseManifest&&typeof releaseManifest==='object'&&!Array.isArray(releaseManifest)){
+ const names=Object.keys(releaseManifest);if(names.length>200){console.log('REVISAR: manifesto maior que o limite esperado');failures++}
+ else {
+ const pending=names.filter(file=>!['.htaccess','.nojekyll'].includes(file)&&!Object.hasOwn(contentHashes,file));
+ for(let i=0;i<pending.length;i+=5)await Promise.all(pending.slice(i,i+5).map(async file=>{
+  if(!/^(?:index\.html|marca\.svg|manifest\.webmanifest|sw(?:-assets)?\.js|images\/[\w.-]+\.(?:svg|png|webp)|privacy\/[\w.-]+\.(?:html|js|css)|src\/(?:components\/|data\/|utils\/)?[\w.-]+\.(?:js|css))$/.test(file)||!/^[a-f0-9]{64}$/.test(releaseManifest[file])){console.log('REVISAR: entrada inesperada no manifesto');failures++;return}
+  try{const url=new URL(file,site.primary);const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Cache-Control':'no-cache'}});const hash=createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex');if(!r.ok||hash!==releaseManifest[file]){console.log('REVISAR: '+file+' '+r.status);failures++}else console.log('INTEGRIDADE OK '+file)}catch(e){console.log('REVISAR '+file+' '+e.message);failures++}
+ }))
+ }
+}
+console.log(failures?'Verificação com '+failures+' pendência(s).':'Integridade dos arquivos públicos verificada.');
 if(failures)process.exitCode=1;

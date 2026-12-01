@@ -157,3 +157,6 @@ html[data-dark=true] .hero-stat strong{color:var(--accent)}
 
 /* V5.3: refinamento editorial, mantendo as imagens atuais. */
 .hero-quick-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.hero-quick-links a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:.8rem;font-weight:650;text-decoration:none;min-height:44px}.hero-quick-links svg{width:18px;height:18px;color:var(--accent)}.hero-quick-links a:hover{border-color:var(--accent);color:var(--accent)}.hero-quick-links a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.hero-art{isolation:isolate}.hero-art .photo-frame{overflow:hidden}.hero-art img{transition:filter .25s ease}.hero-art:hover img{filter:saturate(1.06)}.trail-card summary:hover,.month-card summary:hover{color:var(--accent)}@media(prefers-reduced-motion:reduce){.hero-art img{transition:none!important}.hero-art:hover img{filter:none}}
+
+/* V5.4: legibilidade de controles e links auxiliares. */
+.app-panel .fine a{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px}.app-panel .fine{line-height:1.55}.app-panel :focus-visible{outline:3px solid var(--accent);outline-offset:3px}

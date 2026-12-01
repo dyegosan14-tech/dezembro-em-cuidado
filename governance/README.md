@@ -20,3 +20,7 @@ Execute `npm test` com Node 22.13+ para testes de integridade, autenticação, C
 ## V5.3
 
 Indicadores de riscos com matriz interna (probabilidade × impacto, prioridade alta quando produto ≥ 6), pedidos com prazo manual vencido, incidentes em aberto, progresso do checklist, filtros e impressão local. O painel não calcula prazo da LGPD nem define gravidade jurídica. A impressão inclui registros internos exibidos; mantenha o arquivo protegido. Nenhum registro de titular identificado deve ser inserido.
+
+## V5.4
+
+Validação de datas de calendário e ordem de prazo manual; identificadores UUID v4; transações atômicas de criação, edição, checklist e exclusão com auditoria; secure_delete e timeout de bloqueio SQLite. A exclusão não garante eliminação de cópias em backups ou SSD. O painel permanece local e não recebe dados identificáveis de titulares.

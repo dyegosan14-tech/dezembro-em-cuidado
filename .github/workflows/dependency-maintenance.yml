@@ -1,9 +1,11 @@
 name: Atualizar dependências em homologação
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dependency-maintenance.yml']
   workflow_dispatch:
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency:
   group: dependency-maintenance
   cancel-in-progress: false
@@ -13,40 +15,67 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Aplicar versões recomendadas pelo relatório de auditoria
+      - name: Resolver versões recomendadas pelo npm audit
         run: npm install --save-dev --save-exact --package-lock-only --ignore-scripts vite@6.4.6 @lhci/cli@0.16.1
       - run: npm ci --no-audit --no-fund
+      - name: Registrar auditoria das dependências candidatas
+        run: |
+          npm audit --json > dependency-audit.json || true
+          node -e "const r=require('./dependency-audit.json'); if(!r.metadata?.vulnerabilities)process.exit(1); console.log(r.metadata.vulnerabilities)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependencias-candidatas
+          path: |
+            package.json
+            package-lock.json
+            dependency-audit.json
+          if-no-files-found: error
+      - name: Bloquear vulnerabilidades altas e críticas
+        run: npm audit --audit-level=high
       - run: npm test
       - run: npm run check:pages
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run test:pwa
-      - name: Auditoria após atualização
-        run: npm audit --audit-level=high
-        continue-on-error: true
-      - name: Salvar lockfile candidato
-        uses: actions/upload-artifact@v4
+      - run: npm run audit
+      - uses: actions/upload-artifact@v4
         with:
-          name: dependencias-homologadas
+          name: dependencias-validadas
           path: |
             package.json
             package-lock.json
-      - name: Abrir revisão de dependências
+  integrate:
+    needs: patch
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dependencias-validadas
+      - name: Incorporar somente alterações de dependências testadas
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
           if git diff --quiet -- package.json package-lock.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BRANCH="maintenance/dependencies-$GITHUB_RUN_ID"
-          git checkout -b "$BRANCH"
           git add package.json package-lock.json
-          git commit -m "chore: atualizar dependências de desenvolvimento"
-          git push origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "Revisar atualização de dependências" --body "Atualização candidata validada pelos testes. Revisar npm audit antes de mesclar. Não publica automaticamente."
+          git commit -m "fix: atualizar dependências após testes e auditoria"
+          git push origin HEAD:main
+          gh workflow run quality.yml --ref main

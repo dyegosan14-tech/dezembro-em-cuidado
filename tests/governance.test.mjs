@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validate,checklist} from '../governance/schema.mjs';
+import {validate,checklist,validDate} from '../governance/schema.mjs';
 import {spawn} from 'node:child_process';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -14,7 +14,11 @@ test('governança: acesso, CSRF e persistência administrativa',async()=>{const 
  assert.equal((await fetch(url+'/api/checklist',{method:'POST',headers:{...hdr,'X-CSRF-Token':'errado'},body:JSON.stringify({id:'controller',done:true})})).status,403);
  assert.equal((await fetch(url+'/api/checklist',{method:'POST',headers:hdr,body:JSON.stringify({id:'controller',done:true})})).status,200);
  const rec=await fetch(url+'/api/records',{method:'POST',headers:hdr,body:JSON.stringify({type:'risk',fields:{title:'Teste de segurança',likelihood:'Média',impact:'Alta',mitigation:'Revisar',status:'Pendente'}})});assert.equal(rec.status,200);
- const data=await (await fetch(url+'/api/state',{headers:{Cookie:cookie}})).json();assert.equal(data.records.length,1);assert.equal(data.checklist.find(x=>x.id==='controller').done,true);
+ const {id}=await rec.json();assert.equal((await fetch(url+'/api/delete',{method:'POST',headers:hdr,body:JSON.stringify({id:'invalido'})})).status,400);
+ const data=await (await fetch(url+'/api/state',{headers:{Cookie:cookie}})).json();assert.equal(data.records.length,1);assert(data.audit.some(a=>a.action==='criar'&&a.record_id===id));
+ assert.equal((await fetch(url+'/api/delete',{method:'POST',headers:hdr,body:JSON.stringify({id})})).status,200);const after=await (await fetch(url+'/api/state',{headers:{Cookie:cookie}})).json();assert.equal(after.records.length,0);assert(after.audit.some(a=>a.action==='excluir'&&a.record_id===id));assert.equal(data.checklist.find(x=>x.id==='controller').done,true);
  assert.equal((await fetch(url+'/governance.sqlite',{headers:{Cookie:cookie}})).status,404);
  assert.equal((await fetch(url+'/api/logout',{method:'POST',headers:hdr,body:'{}'})).status,200);assert.equal((await fetch(url+'/api/state',{headers:{Cookie:cookie}})).status,401);
  }finally{child.kill();if(child.exitCode===null)await new Promise(r=>child.once('exit',r));rmSync(dir,{recursive:true,force:true})}});
+
+test('governança: validação de datas reais e ordem dos prazos',()=>{assert.equal(validDate('2024-02-29'),true);assert.equal(validDate('2026-02-29'),false);assert.equal(validDate('2026-04-31'),false);assert.equal(validDate('0000-01-01'),false);assert.throws(()=>validate('request',{title:'Categoria de pedido',received:'2026-12-02',deadline:'2026-12-01',action:'',status:'Pendente'}),/Prazo anterior/);});

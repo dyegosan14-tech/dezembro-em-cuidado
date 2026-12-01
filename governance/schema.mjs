@@ -17,14 +17,16 @@ export const types={
  request:{title:'Registro interno de direitos',fields:[['title','Categoria do pedido (sem identificação)'],['received','Data de recebimento'],['deadline','Prazo definido após avaliação'],['action','Encaminhamento sem dados pessoais']]}
 };
 export const statuses=['Pendente','Em análise','Em andamento','Concluído'];
+export function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value&&value.slice(0,4)!=='0000'}
 export function validate(type,input){
  if(!Object.hasOwn(types,type)||!input||typeof input!=='object'||Array.isArray(input))throw Error('Tipo inválido');
  const result={};for(const [key] of types[type].fields){
   if(typeof input[key]!=='string')throw Error('Campo inválido: '+key);
   const val=input[key].trim();if(val.length>500||key==='title'&&!val)throw Error('Tamanho inválido: '+key);
-  if(['detected','received','deadline'].includes(key)&&val&&!/^\d{4}-\d{2}-\d{2}$/.test(val))throw Error('Data inválida');
+  if(['detected','received','deadline'].includes(key)&&val&&!validDate(val))throw Error('Data inválida');
   if(['likelihood','impact','severity'].includes(key)&&!['Baixa','Média','Alta'].includes(val))throw Error('Classificação inválida');
   result[key]=val;
  }
+ if(type==='request'&&result.received&&result.deadline&&result.deadline<result.received)throw Error('Prazo anterior ao recebimento');
  if(!statuses.includes(input.status))throw Error('Status inválido');result.status=input.status;return result;
 }
