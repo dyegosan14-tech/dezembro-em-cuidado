@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://patient-tan-wren-82.hostingersite.com/sitemap.xml
