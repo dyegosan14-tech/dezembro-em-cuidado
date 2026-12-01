@@ -140,3 +140,7 @@ Organiza os materiais, perguntas e referências já utilizadas pelo conteúdo, m
 ## V6.4 — Gestão editorial local
 
 Módulo interno de controle de fontes e revisão por campanha, com datas, status, indicadores, lista de revisões próximas/vencidas (hoje ou anteriores) e exportação JSON. Validação de referência HTTPS pública e datas; conclusão não equivale a publicação. Mantém banco existente, autenticação e auditoria do painel local. Nenhum acesso administrativo adicionado ao site público. Consulte governance/README.md. Não foram inseridos novos dados médicos nem referências não verificadas.
+
+## V6.5 — Evidências de qualidade e sincronização
+
+O GitHub Actions coleta TAP dos testes unitários, JSON do Playwright (navegação e PWA), JSON do npm audit e relatórios Lighthouse. O resumo Markdown aparece no workflow e o artefato `relatorio-qualidade` inclui JSON/Markdown e evidências brutas. Dados ausentes aparecem como não medidos, não zero. As notas Lighthouse abaixo de 95/100 são avisos, não bloqueios de publicação. O relatório usa medições reais da execução em homologação, sem dados dos visitantes. Para gerar resumo local de evidências existentes: `npm run report:quality`. A sincronização usa rsync com checksum e verifica o SHA da origem e release.json mesmo quando nenhum arquivo parece alterado. A V6.4 passou nos testes, mas a branch hostinger permaneceu na 6.3 apesar do workflow verde; a correção precisa ser validada em nova execução. A disponibilidade no domínio Hostinger e o canal de privacidade continuam pendentes.

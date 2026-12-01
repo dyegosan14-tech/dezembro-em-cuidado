@@ -25,12 +25,21 @@ jobs:
         with:
           name: resolved-package-lock
           path: package-lock.json
-      - run: npm test
+      - name: Preparar diretório de evidências
+        run: mkdir -p .quality-report
+      - name: Testes unitários
+        id: unit
+        run: |
+          set -o pipefail
+          node --test --test-reporter=tap tests/*.test.mjs | tee .quality-report/unit.tap
       - name: Auditoria de dependências (relatório)
-        run: npm audit --audit-level=high
+        id: security
+        run: npm audit --audit-level=high --json > .quality-report/npm-audit.json
         continue-on-error: true
       - run: npm run check:pages
+        id: sync
       - run: npm run build
+        id: build
       - name: Preparar homologação estática
         run: node scripts/hostinger.mjs .hostinger-stage
       - uses: actions/upload-artifact@v4
@@ -39,10 +48,35 @@ jobs:
           path: .hostinger-stage
           include-hidden-files: true
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - run: npm run test:pwa
+      - run: npm run test:e2e -- --reporter=line,json
+        id: e2e
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: .quality-report/e2e.json
+      - run: npm run test:pwa -- --reporter=line,json
+        id: pwa
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: .quality-report/pwa.json
       - run: npm run audit
+        id: lighthouse
         if: success() || failure()
+      - name: Consolidar evidências de qualidade
+        if: always()
+        env:
+          QUALITY_UNIT: ${{ steps.unit.outcome }}
+          QUALITY_SECURITY: ${{ steps.security.outcome }}
+          QUALITY_SYNC: ${{ steps.sync.outcome }}
+          QUALITY_BUILD: ${{ steps.build.outcome }}
+          QUALITY_E2E: ${{ steps.e2e.outcome }}
+          QUALITY_PWA: ${{ steps.pwa.outcome }}
+          QUALITY_LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
+        run: node scripts/quality-report.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-qualidade
+          path: .quality-report
+          include-hidden-files: true
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

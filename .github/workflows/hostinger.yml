@@ -54,13 +54,16 @@ jobs:
             exit 0
           fi
           git worktree add --detach "$RUNNER_TEMP/hostinger-work" origin/hostinger
-          rsync -a --delete --exclude=.git "$RUNNER_TEMP/hostinger-stage/" "$RUNNER_TEMP/hostinger-work/"
+          rsync -a --checksum --delete --exclude=.git "$RUNNER_TEMP/hostinger-stage/" "$RUNNER_TEMP/hostinger-work/"
+          GITHUB_SOURCE="$(git rev-parse HEAD)"
           cd "$RUNNER_TEMP/hostinger-work"
           git add -A
-          if git diff --cached --quiet; then exit 0; fi
           SOURCE="$(node -p "JSON.parse(require('fs').readFileSync('release.json','utf8')).sourceCommit")"
-          git commit -m "deploy: sincronizar versão validada $SOURCE"
-          git push origin HEAD:hostinger
+          test "$SOURCE" = "$GITHUB_SOURCE"
+          if ! git diff --cached --quiet; then
+            git commit -m "deploy: sincronizar versão validada $SOURCE"
+            git push origin HEAD:hostinger
+          fi
           git fetch origin hostinger
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/hostinger)"
           git show origin/hostinger:release.json | node -e "const x=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log('Versão sincronizada:',x.version,x.sourceCommit); if(x.sourceCommit!==process.argv[1])process.exit(1)" "$SOURCE"
