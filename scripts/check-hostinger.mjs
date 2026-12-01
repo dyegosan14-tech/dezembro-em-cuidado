@@ -23,7 +23,7 @@ if(releaseManifest&&typeof releaseManifest==='object'&&!Array.isArray(releaseMan
  else {
  const pending=names.filter(file=>!['.htaccess','.nojekyll'].includes(file)&&!Object.hasOwn(contentHashes,file));
  for(let i=0;i<pending.length;i+=5)await Promise.all(pending.slice(i,i+5).map(async file=>{
-  if(!/^(?:index\.html|marca\.svg|manifest\.webmanifest|sw(?:-assets)?\.js|images\/[\w.-]+\.(?:svg|png|webp)|privacy\/[\w.-]+\.(?:html|js|css)|src\/(?:components\/|data\/|utils\/)?[\w.-]+\.(?:js|css))$/.test(file)||!/^[a-f0-9]{64}$/.test(releaseManifest[file])){console.log('REVISAR: entrada inesperada no manifesto');failures++;return}
+  if(!/^(?:index\.html|marca\.svg|sitemap\.xml|robots\.txt|manifest\.webmanifest|sw(?:-assets)?\.js|images\/[\w.-]+\.(?:svg|png|webp)|privacy\/[\w.-]+\.(?:html|js|css)|src\/(?:components\/|data\/|utils\/)?[\w.-]+\.(?:js|css))$/.test(file)||!/^[a-f0-9]{64}$/.test(releaseManifest[file])){console.log('REVISAR: entrada inesperada no manifesto');failures++;return}
   try{const url=new URL(file,site.primary);const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Cache-Control':'no-cache'}});const hash=createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex');if(!r.ok||hash!==releaseManifest[file]){console.log('REVISAR: '+file+' '+r.status);failures++}else console.log('INTEGRIDADE OK '+file)}catch(e){console.log('REVISAR '+file+' '+e.message);failures++}
  }))
  }

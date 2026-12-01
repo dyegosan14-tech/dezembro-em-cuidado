@@ -124,3 +124,7 @@ Outubro Rosa e Novembro Azul no calendário, busca e rodapé; cartões vetoriais
 ## Versão 6.0 — Saúde 365
 
 Consolidação das etapas 5.5–6.0: integração de Outubro Rosa e Novembro Azul, agenda ICS anual, otimização da renderização de galeria, metadados SEO e compartilhamento social, relatório local de armazenamento sem valores das preferências, matriz de riscos e indicadores CSV agregados. Os portais externos abrem por iniciativa do visitante. O painel permanece local e não faz parte da publicação pública. O aviso de privacidade 0.4 ainda é minuta; controlador/canal de privacidade e auditoria da hospedagem pendentes. Fotografias existentes preservadas; cartões novos usam laços vetoriais. Não é certificação de conformidade nem revisão jurídica definitiva. O calendário anual é uma agenda educativa, não recomendação individual de saúde.
+
+## V6.1 — agenda personalizável e indexação
+
+A agenda ICS permite exportar todos os meses ou somente um mês, mantendo URLs e datas de início/fim de cada evento. Impressão/salvamento PDF pelo navegador apresenta apenas a agenda selecionada e restaura os filtros depois. Os portais de outubro e novembro continuam com os endereços originais. O pacote Hostinger gera sitemap.xml e robots.txt para o domínio principal; ambos integram o manifesto de integridade. O sitemap lista apenas páginas públicas próprias, não portais externos. Não é garantia de indexação ou publicação em produção. Não foram acrescentados rastreadores ou dados pessoais.
