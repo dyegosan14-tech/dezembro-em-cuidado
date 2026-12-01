@@ -1,6 +1,6 @@
 {
   "name": "portal-dezembro",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/precache.mjs dist",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.mjs",
     "sync:pages": "node scripts/sync-pages.mjs",
     "check:pages": "node scripts/sync-pages.mjs --check",
     "test:e2e": "playwright test",
-    "audit": "lhci autorun"
+    "audit": "lhci autorun",
+    "test:pwa": "playwright test --config=playwright.pwa.config.js"
   },
   "devDependencies": {
     "vite": "6.4.1",

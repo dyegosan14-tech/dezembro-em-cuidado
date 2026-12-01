@@ -3,6 +3,7 @@ import { icon } from './utils/icons.js';
 import { renderExtras, renderCarousel, renderQuizResult, setupExtras } from './components/extras.js';
 import { animateNumbers } from './utils/animations.js';
 import { setupNavigation } from './utils/navigation.js';
+import { renderInfographic, renderMedia, setupApp, setupBanner } from './components/experience.js';
 
 // Ícones lineares locais, sem dependências de rede para a interface.
 const $=id=>document.getElementById(id);
@@ -30,7 +31,7 @@ function showAnswer(q){const selected=answers.get(q.id), card=$(`question-${q.id
 function updateScore(){const list=questions.filter(visible),done=list.filter(q=>answers.has(q.id)),right=done.filter(q=>answers.get(q.id)===q.answer);$('quiz-score').innerHTML=`<strong>${done.length} de ${list.length}</strong> respondidas <span class="score-dot">·</span> ${right.length} ${right.length===1?'acerto':'acertos'} <span class="progress" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${done.length}"><i style="width:${100*done.length/list.length}%"></i></span>`;renderQuizResult(list,answers,sources); }
 function renderHelp(){$('help-links').innerHTML=help.filter(visible).map(h=>`<article><span class="help-icon">${icon(h.icon)}</span><div><h3>${h.title}</h3><p>${h.text}</p><a href="${h.url}" target="_blank" rel="noopener noreferrer">${h.link} ${icon('arrow-up-right')}</a></div></article>`).join('');}
 function refreshIcons(){} // SVG locais: nenhuma dependência de CDN.
-function render(){document.documentElement.dataset.theme=theme;renderSwitches();renderHero();renderStats();renderGuides();renderQuiz();renderHelp();renderExtras({theme,faq,materials,quickCare,sources,icon,visible});renderCarousel(theme,modes);refreshIcons();animateTheme();observeReveals();animateNumbers(document.querySelectorAll('.hero-stat strong,.stat-card strong'),reduceMotion.matches);}
+function render(){document.documentElement.dataset.theme=theme;renderSwitches();renderHero();renderStats();renderGuides();renderQuiz();renderHelp();renderInfographic(theme,stats,sources);renderMedia(assetBase);renderExtras({theme,faq,materials,quickCare,sources,icon,visible});renderCarousel(theme,modes);refreshIcons();animateTheme();observeReveals();animateNumbers(document.querySelectorAll('.hero-stat strong,.stat-card strong'),reduceMotion.matches);}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-theme-choice]');if(t){const group=t.parentElement, next=t.dataset.themeChoice;if(next!==theme){theme=next;try{localStorage.setItem('dec-theme',theme);}catch{}render();group.querySelector(`[data-theme-choice="${theme}"]`)?.focus();$('theme-status').textContent=`Campanha ${modes[theme].label} selecionada`;}return;}const b=e.target.closest('[data-question]');if(b&&!answers.has(b.dataset.question)){const q=questions.find(x=>x.id===b.dataset.question);answers.set(q.id,b.dataset.answer==='true');showAnswer(q);updateScore();refreshIcons();}});
 $('reset-quiz').addEventListener('click',()=>{questions.filter(visible).forEach(q=>answers.delete(q.id));renderQuiz();refreshIcons();});
 $('menu-toggle').addEventListener('click',()=>{const b=$('menu-toggle');const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));$('nav').classList.toggle('open',!open);});$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('menu-toggle').setAttribute('aria-expanded','false');$('nav').classList.remove('open');}});
@@ -62,6 +63,8 @@ window.addEventListener('scroll',updateBackTop,{passive:true});updateBackTop();
 backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});document.querySelector('.header .brand').focus({preventScroll:true});});
 setupExtras();
 setupNavigation();
+setupBanner();
+setupApp(assetBase,Boolean(import.meta.env?.DEV));
 $('sources').innerHTML=Object.values(sources).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ${icon('arrow-up-right')}</a>`).join('');document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));render();
 
 

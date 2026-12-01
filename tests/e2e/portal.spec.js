@@ -36,3 +36,5 @@ test('atalhos, busca de dúvidas e compartilhamento por campanha',async({page})=
  await page.locator('#faq-clear').click();await expect(page.locator('#faq-list details:visible')).toHaveCount(4);
  await page.locator('.hero-switch [data-theme-choice=red]').click();await expect(page.locator('#share-whatsapp')).toHaveAttribute('href',/campanha%3Dvermelho/);
 });
+
+test('infográfico e artes educativas',async({page})=>{await page.goto('/');await expect(page.locator('#infographic .chart-card')).toHaveCount(2);await expect(page.locator('#campaign-media .media-card')).toHaveCount(3);await page.locator('.hero-switch [data-theme-choice=orange]').click();await expect(page.locator('#infographic .chart-card')).toHaveCount(1);await expect(page.locator('#infographic')).toContainText('263.280');await expect(page.locator('.qr-panel img')).toHaveJSProperty('complete',true);});
