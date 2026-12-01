@@ -16,3 +16,7 @@ Abra http://127.0.0.1:4182. A senha não é persistida no SQLite; configure a ca
 Checklist, inventário, riscos, incidentes e solicitações internas são registros administrativos sem identificação dos titulares. O checklist não demonstra conformidade por si só; marque somente após verificar evidências. Os registros de incidentes e solicitações não enviam comunicações, não calculam prazo legal e não substituem um procedimento formal. O painel não tem RBAC multiusuário, criptografia própria, autenticação multifator ou trilha imutável; são necessários para avaliação antes de qualquer implantação pública ou uso de dados reais. Desenvolvedor identificado no rodapé não é automaticamente controlador ou encarregado. Definir funções reais, canal e política com revisão jurídica.
 
 Execute `npm test` com Node 22.13+ para testes de integridade, autenticação, CSRF e registros. Para segurança de pequeno porte, consulte https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte e a Lei nº 13.709/2018.
+
+## V5.3
+
+Indicadores de riscos com matriz interna (probabilidade × impacto, prioridade alta quando produto ≥ 6), pedidos com prazo manual vencido, incidentes em aberto, progresso do checklist, filtros e impressão local. O painel não calcula prazo da LGPD nem define gravidade jurídica. A impressão inclui registros internos exibidos; mantenha o arquivo protegido. Nenhum registro de titular identificado deve ser inserido.

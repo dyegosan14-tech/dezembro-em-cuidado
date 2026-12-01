@@ -22,5 +22,7 @@ export function setupSearch({guides,faq,materials,sources}){
  trigger.addEventListener('click',open);$('close-search').onclick=()=>dialog.close();query.addEventListener('input',render);
  for(const b of buttonList)b.addEventListener('click',()=>{filter=b.dataset.searchFilter;buttonList.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
  dialog.addEventListener('close',()=>{query.value='';results.replaceChildren();if(!document.activeElement||document.activeElement===document.body)trigger.focus()});
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dialog.close();trigger.focus()}},true);
+ dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();trigger.focus()});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey&&!e.shiftKey&&!document.querySelector('dialog[open]')){e.preventDefault();open()}});
 }
