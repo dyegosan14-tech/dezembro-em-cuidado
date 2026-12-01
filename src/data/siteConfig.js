@@ -1,10 +1,15 @@
 // Única configuração pública de endereços. Nenhum segredo.
-export const site={primary:'https://patient-tan-wren-82.hostingersite.com/',githubPages:'https://dyegosan14-tech.github.io/dezembro-em-cuidado/',qr:'https://patient-tan-wren-82.hostingersite.com/index.html#inicio',version:'5.4.0',officialCalendar:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude'};
+export const site={primary:'https://patient-tan-wren-82.hostingersite.com/',githubPages:'https://dyegosan14-tech.github.io/dezembro-em-cuidado/',qr:'https://patient-tan-wren-82.hostingersite.com/index.html#inicio',version:'5.5.0',officialCalendar:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude'};
 export const officialServices=[
  {title:'Unidades do SUS',text:'Consulte estabelecimentos e rotas pelo Meu SUS Digital.',url:'https://meususdigital.saude.gov.br/'},
  {title:'PEP — atendimento imediato',text:'Após possível exposição ao HIV, procure atendimento imediatamente; até 72 horas.',url:'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/pep'},
  {title:'PrEP',text:'Localize serviços dispensadores na rede SUS.',url:'https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/prep-profilaxia-pre-exposicao/onde-encontrar-a-prep'},
  {title:'Testagem',text:'Encontre orientações para testes rápidos e a rede local.',url:'https://www.gov.br/aids/pt-br/assuntos/testes-rapidos-1/onde-encontrar'}
+];
+export const campaignPortals=[
+ {month:9,title:'Outubro Rosa',description:'Saúde das mamas e conscientização sobre câncer de mama.',url:'https://outubro-rosa-eight.vercel.app/',color:'pink'},
+ {month:10,title:'Novembro Azul',description:'Saúde do homem e conscientização sobre câncer de próstata.',url:'https://novembro-azul-2026.vercel.app/',color:'blue'},
+ {month:11,title:'Dezembro Vermelho e Laranja',description:'Prevenção do HIV, outras ISTs e câncer de pele.',url:'#inicio',color:'december'}
 ];
 export const calendar=[
  ['Janeiro','Saúde mental e hanseníase','#7c3aed'],

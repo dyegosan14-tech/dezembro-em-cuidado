@@ -8,6 +8,7 @@ export function renderInfographic(theme,stats,sources){
  $('infographic').innerHTML=(theme!=='orange'?htmlRed:'')+(theme!=='red'?htmlSkin:'');
 }
 export function renderMedia(base){
+ if($('campaign-media').children.length)return;
  const items=[['ambos','Duas campanhas. Um propósito.','divulgacao-ambos.svg'],['vermelho','Dezembro Vermelho','divulgacao-vermelho.svg'],['laranja','Dezembro Laranja','divulgacao-laranja.svg']];
  $('campaign-media').innerHTML=items.map(([slug,title,file])=>'<article class="media-card"><button type="button" class="media-open" data-media="'+base+'images/'+file+'" data-title="'+title+'" aria-label="Ampliar arte: '+title+'"><img src="'+base+'images/'+file+'" alt="Arte educativa: '+title+'" width="1080" height="1080" loading="lazy"></button><div><h3>'+title+'</h3><a href="'+base+'images/'+file+'" download="campanha-'+slug+'.svg">Baixar arte (SVG)</a></div></article>').join('');
 }
